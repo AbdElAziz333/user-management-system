@@ -1,0 +1,12 @@
+version: '3.9'
+
+services:
+  ums-backend:
+    container_name: user-management-system-db
+    image: postgres:alpine
+    environment:
+      POSTGRES_DB: users_db
+      POSTGRES_USER: aziz
+      POSTGRES_PASSWORD: aziz333
+    ports:
+      - "5432:5432"

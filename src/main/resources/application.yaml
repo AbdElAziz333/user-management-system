@@ -1,0 +1,16 @@
+spring:
+  application:
+    name: user-management-system-backend
+  datasource:
+    url: jdbc:postgresql://localhost:5432/users_db
+    username: aziz
+    password: aziz333
+    driver-class-name: org.postgres.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update # can be none, update, create, create-drop
+      show-sql: true
+      format-sql: true
+      properties:
+        hibernate:
+          dialect: org.hibernate.dialect.PostgreSQLDialect
