@@ -1,5 +1,3 @@
-version: '3.9'
-
 services:
   ums-backend:
     container_name: user-management-system-db
