@@ -5,7 +5,7 @@ spring:
     url: jdbc:postgresql://localhost:5432/users_db
     username: aziz
     password: aziz333
-    driver-class-name: org.postgres.Driver
+    driver-class-name: org.postgresql.Driver
   jpa:
     hibernate:
       ddl-auto: update # can be none, update, create, create-drop
@@ -14,6 +14,12 @@ spring:
       properties:
         hibernate:
           dialect: org.hibernate.dialect.PostgreSQLDialect
+  devtools:
+    enabled: true
+    livereload:
+      enabled: true
+    restart:
+      enabled: true
 
 server:
   port: 8080
