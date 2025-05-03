@@ -11,9 +11,13 @@ spring:
       ddl-auto: update # can be none, update, create, create-drop
       show-sql: true
       format-sql: true
-      properties:
-        hibernate:
-          dialect: org.hibernate.dialect.PostgreSQLDialect
+#      properties:
+#        hibernate:
+#          dialect: org.hibernate.dialect.PostgreSQLDialect
+  security:
+    user:
+      name: aziz
+      password: aziz333
   devtools:
     enabled: true
     livereload:

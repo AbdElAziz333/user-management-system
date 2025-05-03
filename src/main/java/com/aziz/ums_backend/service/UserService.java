@@ -1,12 +1,15 @@
 package com.aziz.ums_backend.service;
 
+import com.aziz.ums_backend.dto.UserRequest;
+import com.aziz.ums_backend.dto.UserResponse;
 import com.aziz.ums_backend.model.User;
 import com.aziz.ums_backend.repository.UserRepository;
+import com.aziz.ums_backend.util.ResourceNotFoundException;
 import com.aziz.ums_backend.util.ResponseKey;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 //import org.springframework.security.core.userdetails.UsernameNotFoundException;
-//import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -19,50 +22,54 @@ import java.util.Optional;
 public class UserService {
     private final UserRepository repository;
     private final UserValidationService validationService;
+    private final PasswordEncoder passwordEncoder;
+    private final UserMapper userMapper;
 
     @Transactional(readOnly = true)
-    public User getUserById(Long id) {
+    public UserResponse getUserById(Long id) {
         validationService.validateUserId(id);
-
         log.info("Fetching user with id: {}", id);
-        Optional<User> user = repository.findById(id);
 
-        return user.orElseGet(User::new);
+        return repository.findById(id).map(userMapper::convertToResponse)
+                .orElseThrow(() -> new ResourceNotFoundException("User not found with id: " + id));
     }
 
     @Transactional(readOnly = true)
-    public List<User> getAllUsers() {
+    public List<UserResponse> getAllUsers() {
         log.info("Fetching all users");
-        return repository.findAll();
+        return repository.findAll().stream().map(userMapper::convertToResponse).toList();
     }
 
-    public ResponseKey registerUser(User user) {
-        validationService.validateUser(user);
+    public ResponseKey registerUser(UserRequest userRequest) {
+        validationService.validateUser(userRequest);
 
-        if (repository.existsByEmail(user.getEmail())) {
-            log.warn("Attempt to register with an already in-use email: {}", user.getEmail());
+        if (repository.existsByEmail(userRequest.email())) {
+            log.warn("Attempt to register with an already in-use email: {}", userRequest.email());
             return ResponseKey.EMAIL_IN_USE;
         } else {
+            User user = userMapper.convertToEntity(userRequest);
+            user.setPassword(passwordEncoder.encode(userRequest.password()));
             repository.save(user);
+
             log.info("User registered successfully with email: {}", user.getEmail());
             return ResponseKey.USER_REGISTERED;
         }
     }
 
-    public ResponseKey updateUser(Long id, User updatedUser) {
+    public ResponseKey updateUser(Long id, UserRequest userRequest) {
         validationService.validateUserId(id);
-        validationService.validateUser(updatedUser);
+        validationService.validateUser(userRequest);
 
         User existingUser = repository.findById(id)
-                .orElseThrow(() -> new IllegalArgumentException(ResponseKey.USER_NOT_FOUND.getMessage()));
+                .orElseThrow(() -> new ResourceNotFoundException(ResponseKey.USER_NOT_FOUND.getMessage()));
 
-        if (!(existingUser.getEmail().equals(updatedUser.getEmail()))
-                && repository.existsByEmail(updatedUser.getEmail())) {
-            log.warn("Email already in use. User ID: {}, Attempted Email: {}", id, updatedUser.getEmail());
+        if (!existingUser.getEmail().equals(userRequest.email())
+                && repository.existsByEmail(userRequest.email())) {
+            log.warn("Email already in use. User ID: {}, Attempted Email: {}", id, userRequest.email());
             return ResponseKey.EMAIL_IN_USE;
         }
 
-        applyUpdatedFields(existingUser, updatedUser);
+        applyUpdatedFields(existingUser, userRequest);
         repository.save(existingUser);
         log.info("User Updated Successfully. User ID: {}", id);
         return ResponseKey.USER_UPDATED;
@@ -77,13 +84,17 @@ public class UserService {
         }
     }
 
-    private void applyUpdatedFields(User existingUser, User updatedUser) {
-        Optional.ofNullable(updatedUser.getFirstName()).ifPresent(existingUser::setFirstName);
-        Optional.ofNullable(updatedUser.getLastName()).ifPresent(existingUser::setLastName);
-        Optional.ofNullable(updatedUser.getEmail()).ifPresent(existingUser::setEmail);
-        Optional.ofNullable(updatedUser.getPassword()).ifPresent(existingUser::setPassword);
-        Optional.ofNullable(updatedUser.getPhoneNumber()).ifPresent(existingUser::setPhoneNumber);
-        Optional.ofNullable(updatedUser.getGender()).ifPresent(existingUser::setGender);
-        Optional.ofNullable(updatedUser.getDateOfBirth()).ifPresent(existingUser::setDateOfBirth);
+    private void applyUpdatedFields(User existingUser, UserRequest userRequest) {
+        Optional.ofNullable(userRequest.firstName()).ifPresent(existingUser::setFirstName);
+        Optional.ofNullable(userRequest.lastName()).ifPresent(existingUser::setLastName);
+        Optional.ofNullable(userRequest.email()).ifPresent(existingUser::setEmail);
+        Optional.ofNullable(userRequest.password()).ifPresent(existingUser::setPassword);
+        Optional.ofNullable(userRequest.phoneNumber()).ifPresent(existingUser::setPhoneNumber);
+        Optional.ofNullable(userRequest.gender()).ifPresent(existingUser::setGender);
+        Optional.ofNullable(userRequest.dateOfBirth()).ifPresent(existingUser::setDateOfBirth);
+
+        if (userRequest.password() != null && !userRequest.password().isEmpty()) {
+            existingUser.setPassword(passwordEncoder.encode(userRequest.password()));
+        }
     }
 }
