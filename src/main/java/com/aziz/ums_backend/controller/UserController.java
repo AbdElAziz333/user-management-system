@@ -13,6 +13,9 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.Authentication;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.security.core.userdetails.UserDetails;
+import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -72,6 +75,17 @@ public class UserController {
     @PutMapping
     public ResponseEntity<ResponseKey> updateUser(@PathVariable Long id, @Valid @RequestBody UserRequest userRequest) {
         return ResponseEntity.ok(service.updateUser(id, userRequest));
+    }
+
+    @PutMapping("/update")
+    public ResponseEntity<?> updateAuthenticatedUser(@RequestBody UserRequest userRequest, @AuthenticationPrincipal UserDetails userDetails) {
+        User existingUser = repository.findByEmail(userDetails.getUsername())
+                .orElseThrow(() -> new UsernameNotFoundException("User not found"));
+
+        service.applyUpdatedFields(existingUser, userRequest);
+        repository.save(existingUser);
+
+        return ResponseEntity.ok("User Updated Successfully");
     }
 
     @DeleteMapping

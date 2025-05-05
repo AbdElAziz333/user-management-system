@@ -1,10 +1,7 @@
 package com.aziz.ums_backend.model;
 
 import jakarta.persistence.*;
-import jakarta.validation.constraints.Email;
-import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.NotNull;
-import jakarta.validation.constraints.Size;
+import jakarta.validation.constraints.*;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -25,34 +22,37 @@ public class User {
     private Long id;
 
     @NotBlank
-    @Column(nullable = false)
+    @Column(nullable = false, length = 50)
     @Size(max = 50)
     private String firstName;
 
     @NotBlank
-    @Column(nullable = false)
+    @Column(nullable = false, length = 50)
     @Size(max = 50)
     private String lastName;
 
     @NotBlank
-    @Column(nullable = false, unique = true)
+    @Column(nullable = false, unique = true, length = 50)
     @Size(max = 50)
     @Email
     private String email;
 
     @NotBlank
     @Column(nullable = false)
-    @Size(max = 120)
+    @Size(min = 8, max = 120)
     private String password;
 
     @Size(max = 20)
+    @Pattern(regexp = "^\\+?[0-9\\-\\s]*$", message = "Invalid phone number")
+    @Column(length = 20)
     private String phoneNumber;
 
     @NotBlank
-    @Column(nullable = false)
     @Size(max = 20)
+    @Column(nullable = false, length = 20)
     private String gender;
 
+    @Past
     @NotNull
     @Column(nullable = false)
     private LocalDate dateOfBirth;

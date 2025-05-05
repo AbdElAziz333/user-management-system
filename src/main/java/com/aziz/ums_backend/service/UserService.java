@@ -84,7 +84,7 @@ public class UserService {
         }
     }
 
-    private void applyUpdatedFields(User existingUser, UserRequest userRequest) {
+    public void applyUpdatedFields(User existingUser, UserRequest userRequest) {
         Optional.ofNullable(userRequest.firstName()).ifPresent(existingUser::setFirstName);
         Optional.ofNullable(userRequest.lastName()).ifPresent(existingUser::setLastName);
         Optional.ofNullable(userRequest.email()).ifPresent(existingUser::setEmail);
