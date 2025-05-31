@@ -12,8 +12,11 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.stream.Collectors;
 
+//TODO: needs testing
+//TODO: catch global exceptions
 @ControllerAdvice
 public class GlobalExceptionHandler {
+    // Handle validation errors (e.g. @NotBlank)
     @ExceptionHandler({
             MethodArgumentNotValidException.class
     })

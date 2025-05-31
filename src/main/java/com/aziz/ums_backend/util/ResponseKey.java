@@ -1,5 +1,7 @@
 package com.aziz.ums_backend.util;
 
+import lombok.Getter;
+
 public enum ResponseKey {
     EMAIL_IN_USE("Email is already in use."),
     USER_REGISTERED("User registered successfully."),
@@ -17,6 +19,6 @@ public enum ResponseKey {
     }
 
     public String getMessage() {
-        return message;
+        return this.message;
     }
 }

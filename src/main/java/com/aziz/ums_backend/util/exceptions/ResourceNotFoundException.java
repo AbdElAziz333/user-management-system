@@ -1,4 +1,4 @@
-package com.aziz.ums_backend.util;
+package com.aziz.ums_backend.util.exceptions;
 
 public class ResourceNotFoundException extends RuntimeException {
     public ResourceNotFoundException(String message) {

@@ -1,14 +1,14 @@
 package com.aziz.ums_backend.service;
 
-import com.aziz.ums_backend.dto.UserRequest;
-import com.aziz.ums_backend.dto.UserResponse;
+import com.aziz.ums_backend.dto.RegisterRequest;
+import com.aziz.ums_backend.dto.RegisterResponse;
 import com.aziz.ums_backend.model.User;
 import org.springframework.stereotype.Service;
 
 @Service
 public class UserMapper {
-    UserResponse convertToResponse(User user) {
-        return new UserResponse(
+    RegisterResponse convertToResponse(User user) {
+        return new RegisterResponse(
                 user.getId(),
                 user.getFirstName(),
                 user.getLastName(),
@@ -20,14 +20,15 @@ public class UserMapper {
         );
     }
 
-    User convertToEntity(UserRequest request) {
+    User convertToEntity(RegisterRequest request) {
         User user = new User();
-        user.setFirstName(request.firstName());
-        user.setLastName(request.lastName());
-        user.setEmail(request.email());
-        user.setPhoneNumber(request.phoneNumber());
-        user.setGender(request.gender());
-        user.setDateOfBirth(request.dateOfBirth());
+        user.setFirstName(request.getFirstName());
+        user.setLastName(request.getLastName());
+        user.setEmail(request.getEmail());
+        user.setPassword(request.getPassword());
+        user.setPhoneNumber(request.getPhoneNumber());
+        user.setGender(request.getGender());
+        user.setDateOfBirth(request.getDateOfBirth());
         return user;
     }
 }

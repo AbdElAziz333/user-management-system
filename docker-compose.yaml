@@ -1,5 +1,5 @@
 services:
-  ums-backend:
+  db:
     container_name: user-management-system-db
     image: postgres:alpine
     environment:
@@ -8,3 +8,20 @@ services:
       POSTGRES_PASSWORD: aziz333
     ports:
       - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+#  ums-backend:
+#    build: .
+#    container_name: user-management-system-backend
+#    depends_on:
+#      - db
+#    environment:
+#      SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/users_db
+#      SPRING_DATASOURCE_USERNAME: aziz
+#      SPRING_DATASOURCE_PASSWORD: aziz333
+#    ports:
+#      - "8080:8080"
+
+volumes:
+  pgdata:

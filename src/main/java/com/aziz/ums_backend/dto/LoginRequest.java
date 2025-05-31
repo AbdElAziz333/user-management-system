@@ -3,9 +3,10 @@ package com.aziz.ums_backend.dto;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import lombok.Getter;
-import org.springframework.data.repository.cdi.Eager;
+import lombok.Setter;
 
 @Getter
+@Setter
 public class LoginRequest {
     @NotBlank
     @Email
