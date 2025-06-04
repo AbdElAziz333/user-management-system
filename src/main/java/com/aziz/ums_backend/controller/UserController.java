@@ -51,7 +51,7 @@ public class UserController {
     }
 
     @GetMapping
-    @PreAuthorize("ADMIN")
+    @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<List<RegisterResponse>> getAllUsers() {
         List<RegisterResponse> users = service.getAllUsers();
 
@@ -75,7 +75,7 @@ public class UserController {
         return ResponseEntity.ok(service.updateUser(id, updateRequest));
     }
 
-//    @PutMapping("/update")
+//    @PutMapping("/update/{id}")
 //    public ResponseEntity<?> updateAuthenticatedUser(@RequestBody RegisterRequest registerRequest, @AuthenticationPrincipal UserDetails userDetails) {
 //        User existingUser = repository.findByEmail(userDetails.getUsername())
 //                .orElseThrow(() -> new UsernameNotFoundException("User not found"));

@@ -2,6 +2,7 @@ package com.aziz.ums_backend.config;
 
 import com.aziz.ums_backend.jwt.JwtAuthenticationFilter;
 import com.aziz.ums_backend.jwt.JwtUtils;
+import com.aziz.ums_backend.service.UserDetailsService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -24,6 +25,7 @@ import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 @RequiredArgsConstructor
 public class SecurityConfig {
     private final JwtUtils jwtUtils;
+    private final UserDetailsService userDetailsService;
 
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
@@ -35,7 +37,7 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.PUT, "/users/update").authenticated()
                         .requestMatchers("/users/all").hasRole("ADMIN")
                         .anyRequest().authenticated())
-                .addFilterBefore(new JwtAuthenticationFilter(jwtUtils), UsernamePasswordAuthenticationFilter.class)
+                .addFilterBefore(new JwtAuthenticationFilter(jwtUtils, userDetailsService), UsernamePasswordAuthenticationFilter.class)
                 .build();
     }
 
