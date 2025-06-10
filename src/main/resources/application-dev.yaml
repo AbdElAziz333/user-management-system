@@ -1,0 +1,31 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://${LHOST}:${PSQL_PORT}/${PSQL_DB}
+    username: ${PSQL_USER}
+    password: ${PSQL_PASS}
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 5
+      idle-timeout: 30000
+      pool-name: HikariCP
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
+  redis:
+    host: ${LHOST}
+    port: ${REDIS_PORT}
+    timeout: 2000ms
+
+  data:
+    mongodb:
+      uri: mongodb://${LHOST}:${MONGO_PORT}/${MONGO_DB}
+
+app:
+  frontend-url: http://localhost:3000

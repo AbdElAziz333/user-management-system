@@ -1,14 +1,19 @@
 package com.aziz.ums_backend.controller;
 
 import com.aziz.ums_backend.dto.LoginRequest;
+import com.aziz.ums_backend.dto.OtpRequest;
 import com.aziz.ums_backend.dto.RegisterRequest;
 import com.aziz.ums_backend.jwt.JwtUtils;
-import com.aziz.ums_backend.model.User;
+import com.aziz.ums_backend.model.PendingUser;
+import com.aziz.ums_backend.repository.PendingUserRepository;
 import com.aziz.ums_backend.repository.UserRepository;
+import com.aziz.ums_backend.service.UserVerificationService;
+import com.aziz.ums_backend.service.OtpService;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpHeaders;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseCookie;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.authentication.AuthenticationManager;
@@ -16,10 +21,7 @@ import org.springframework.security.authentication.UsernamePasswordAuthenticatio
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.crypto.password.PasswordEncoder;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.time.Duration;
 
@@ -31,9 +33,12 @@ public class AuthController {
     private final UserRepository userRepository;
     private final PasswordEncoder passwordEncoder;
     private final JwtUtils jwtUtils;
+    private final OtpService otpService;
+    private final PendingUserRepository pendingUserRepository;
+    private final UserVerificationService userVerificationService;
 
     @PostMapping("/login")
-    public ResponseEntity<?> authenticateUser(@RequestBody @Valid LoginRequest loginRequest, HttpServletResponse response) {
+    public ResponseEntity<String> authenticateUser(@RequestBody @Valid LoginRequest loginRequest, HttpServletResponse response) {
         Authentication authentication = authenticationManager.authenticate(
                 new UsernamePasswordAuthenticationToken(
                         loginRequest.getEmail(),
@@ -53,31 +58,43 @@ public class AuthController {
 
         response.addHeader(HttpHeaders.SET_COOKIE, cookie.toString());
 
-        return ResponseEntity.ok(loginRequest.getEmail());
+        return ResponseEntity.ok("Login successful.");
     }
 
     @PostMapping("/signup")
-    public ResponseEntity<?> registerUser(@RequestBody @Valid RegisterRequest registerRequest) {
+    public ResponseEntity<String> registerUser(@RequestBody @Valid RegisterRequest registerRequest) {
         if (userRepository.existsByEmail(registerRequest.getEmail())) {
-            return ResponseEntity.badRequest().body("Error: Email is already in use.");
+            return ResponseEntity.status(HttpStatus.CONFLICT) // 409 status code
+                    .body("Error: Email is already in use.");
         }
 
-        User user = new User();
+        PendingUser user = new PendingUser();
         user.setFirstName(registerRequest.getFirstName());
         user.setLastName(registerRequest.getLastName());
         user.setEmail(registerRequest.getEmail());
         user.setPassword(passwordEncoder.encode(registerRequest.getPassword()));
-        user.setPhoneNumber(registerRequest.getPhoneNumber());
         user.setGender(registerRequest.getGender());
         user.setDateOfBirth(registerRequest.getDateOfBirth());
+        pendingUserRepository.save(user);
 
-        userRepository.save(user);
+        otpService.sendOtpToEmail(registerRequest.getEmail());
 
-        return ResponseEntity.ok("Registration successful. Please check your email to verify your account.");
+        return ResponseEntity.status(HttpStatus.CREATED).body("Verification code sent to your email.");
+    }
+
+    @PostMapping("/verify")
+    public ResponseEntity<String> verifyUser(@RequestBody OtpRequest otpRequest) {
+        boolean result = userVerificationService.verifyAndCreateUser(otpRequest.getEmail(), otpRequest.getOtp());
+
+        if (!result) {
+         return ResponseEntity.badRequest().body("Invalid or expired otp.");
+        }
+
+        return ResponseEntity.ok("Account verified and created successfully");
     }
 
     @PostMapping("/logout")
-    public ResponseEntity<?> logoutUser(HttpServletResponse response) {
+    public ResponseEntity<String> logoutUser(HttpServletResponse response) {
         ResponseCookie cookie = ResponseCookie.from("jwt", "")
                 .httpOnly(true)
                 .secure(true)

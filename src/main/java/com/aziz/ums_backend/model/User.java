@@ -42,11 +42,6 @@ public class User {
     @Size(min = 8, max = 120)
     private String password;
 
-    @Size(max = 20)
-    @Pattern(regexp = "^\\+?[0-9\\-\\s]*$", message = "Invalid phone number")
-    @Column(length = 20)
-    private String phoneNumber;
-
     @NotBlank
     @Size(max = 20)
     @Column(nullable = false, length = 20)

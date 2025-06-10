@@ -1,27 +1,43 @@
 services:
-  db:
-    container_name: user-management-system-db
+  postgres-db:
     image: postgres:alpine
+    container_name: ums-postgres
     environment:
-      POSTGRES_DB: users_db
-      POSTGRES_USER: aziz
-      POSTGRES_PASSWORD: aziz333
+      POSTGRES_DB: ${PSQL_DB}
+      POSTGRES_USER: ${PSQL_USER}
+      POSTGRES_PASSWORD: ${PSQL_PASS}
     ports:
       - "5432:5432"
     volumes:
       - pgdata:/var/lib/postgresql/data
+    networks:
+      - ums_backend
+    restart: unless-stopped
 
-#  ums-backend:
-#    build: .
-#    container_name: user-management-system-backend
-#    depends_on:
-#      - db
-#    environment:
-#      SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/users_db
-#      SPRING_DATASOURCE_USERNAME: aziz
-#      SPRING_DATASOURCE_PASSWORD: aziz333
-#    ports:
-#      - "8080:8080"
+  redis-cache:
+    image: redis:alpine
+    container_name: ums-redis
+    ports:
+      - "6379:6379"
+    networks:
+      - ums_backend
+    restart: unless-stopped
+
+  mongodb-pending:
+    image: mongo:latest
+    container_name: ums-mongodb
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongodbdata:/data/db
+    networks:
+      - ums_backend
+    restart: unless-stopped
 
 volumes:
   pgdata:
+  mongodbdata:
+
+networks:
+  ums_backend:
+    driver: bridge

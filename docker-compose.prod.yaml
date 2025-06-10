@@ -1,0 +1,74 @@
+services:
+  backend:
+    build: .
+    image: ums-backend
+    container_name: ums-backend
+    ports:
+      - "8080:8080"
+    env_file:
+      - .env
+    depends_on:
+      postgres-db:
+        condition: service_started
+      redis-cache:
+        condition: service_healthy
+      mongodb-pending:
+        condition: service_started
+    networks:
+      - ums_backend
+    restart: unless-stopped
+
+  postgres-db:
+    image: postgres:alpine
+    container_name: ums-postgres
+    environment:
+      POSTGRES_DB: ${PSQL_DB}
+      POSTGRES_USER: ${PSQL_USER}
+      POSTGRES_PASSWORD: ${PSQL_PASS}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    networks:
+      - ums_backend
+    restart: unless-stopped
+
+  redis-cache:
+    image: redis:alpine
+    container_name: ums-redis
+    networks:
+      - ums_backend
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+  mongodb-pending:
+    image: mongo:latest
+    container_name: ums-mongodb
+    volumes:
+      - mongodbdata:/data/db
+    networks:
+      - ums_backend
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ../ums-frontend/
+      args:
+        VITE_SERVER_URL: http://backend:8080
+    image: ums-frontend
+    container_name: ums-frontend
+    ports:
+      - "3000:80"
+    networks:
+      - ums_backend
+    restart: unless-stopped
+
+volumes:
+  pgdata:
+  mongodbdata:
+
+networks:
+  ums_backend:
+    driver: bridge

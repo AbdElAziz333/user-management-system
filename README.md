@@ -1,18 +1,24 @@
 TODOs:
+- [x] ~~Email Verification~~
+- [ ] Phone Number Verification
+- [ ] Reset Password
+- [ ] oAuth2
+- [ ] Rate Limiting
+- [ ] API Docs (Swagger)
+- [ ] Unit & Integration Testing
+- [ ] Environment Configuration
+- [ ] 2FA
+- [x] ~~OTP (One Time Password)~~
+- [ ] Logging & Monitoring
+- [ ] Dockerizing the system
+- [ ] Kubernetes
+- [ ] Github Actions (CI/CD)
 
-- Email Validation
-- Phone Number Validation
-- 2FA
+How the apps run behind the scenes:
 
-Divide the Monolitic app to microservices
-Authentication Service
-User Service
-Gateway Service
-Notification Service
+First we have to install and run the required docker containers 
+(postgres, mongodb, redis), after that we compile and run the application,
+by default it runs on port 8080, so you can access it by opening this web:
+http://localhost:8080
 
-Api Gateway
-Auth Service
-User Service
-Role Service
-Notification Service
-Audit Logging Service
+User Registers -> User properties (firstName, lastName, email)

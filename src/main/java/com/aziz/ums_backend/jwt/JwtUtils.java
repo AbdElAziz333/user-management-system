@@ -1,12 +1,12 @@
 package com.aziz.ums_backend.jwt;
 
+import com.aziz.ums_backend.config.JwtConfig;
 import io.jsonwebtoken.JwtParser;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.security.Keys;
 import jakarta.annotation.PostConstruct;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Component;
@@ -29,7 +29,6 @@ public class JwtUtils {
 
     @PostConstruct
     public void init() {
-//        String secret = "azizazizazizazizazizazizazizaziz";
         secretKey = Keys.hmacShaKeyFor(jwtConfig.getSecret().getBytes());
         jwtParser = Jwts.parser().verifyWith(secretKey).build();
     }

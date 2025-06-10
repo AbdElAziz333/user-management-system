@@ -2,8 +2,6 @@ package com.aziz.ums_backend.dto;
 
 import jakarta.validation.constraints.*;
 import lombok.Data;
-import lombok.Getter;
-import lombok.Setter;
 
 import java.time.LocalDate;
 
@@ -16,15 +14,12 @@ public class RegisterRequest {
     private String lastName;
 
     @NotBlank(message = "Email is required")
-    @Email
+    @Email(message = "It should be an valid email")
     private String email;
 
     @NotBlank(message = "Password is required")
     @Size(min = 8, message = "Password must be longer than 8 characters")
     private String password;
-
-    @Pattern(regexp = "^\\+?[0-9\\-\\s]*$", message = "Invalid phone number")
-    private String phoneNumber;
 
     @NotBlank(message = "Gender is required")
     private String gender;

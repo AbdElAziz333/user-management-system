@@ -2,8 +2,6 @@ package com.aziz.ums_backend.controller;
 
 import com.aziz.ums_backend.dto.CurrentUserDto;
 import com.aziz.ums_backend.dto.RegisterRequest;
-import com.aziz.ums_backend.dto.RegisterResponse;
-import com.aziz.ums_backend.dto.UpdateRequest;
 import com.aziz.ums_backend.model.User;
 import com.aziz.ums_backend.repository.UserRepository;
 import com.aziz.ums_backend.service.UserService;
@@ -38,7 +36,6 @@ public class UserController {
                     user.getFirstName(),
                     user.getLastName(),
                     user.getEmail(),
-                    user.getPhoneNumber(),
                     user.getGender(),
                     user.getDateOfBirth(),
                     user.getRegisteredAt()
@@ -52,8 +49,8 @@ public class UserController {
 
     @GetMapping
     @PreAuthorize("hasRole('ADMIN')")
-    public ResponseEntity<List<RegisterResponse>> getAllUsers() {
-        List<RegisterResponse> users = service.getAllUsers();
+    public ResponseEntity<List<User>> getAllUsers() {
+        List<User> users = service.getAllUsers();
 
         return users.isEmpty()
                 ? ResponseEntity.noContent().build()
@@ -61,7 +58,7 @@ public class UserController {
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<RegisterResponse> getUserById(@PathVariable Long id) {
+    public ResponseEntity<User> getUserById(@PathVariable Long id) {
         return ResponseEntity.ok(service.getUserById(id));
     }
 
@@ -70,10 +67,10 @@ public class UserController {
         return ResponseEntity.status(HttpStatus.CREATED).body(service.registerUser(registerRequest));
     }
 
-    @PutMapping
-    public ResponseEntity<ResponseKey> updateUser(@PathVariable Long id, @Valid @RequestBody UpdateRequest updateRequest) {
-        return ResponseEntity.ok(service.updateUser(id, updateRequest));
-    }
+//    @PutMapping
+//    public ResponseEntity<ResponseKey> updateUser(@PathVariable Long id, @Valid @RequestBody UpdateRequest updateRequest) {
+//        return ResponseEntity.ok(service.updateUser(id, updateRequest));
+//    }
 
 //    @PutMapping("/update/{id}")
 //    public ResponseEntity<?> updateAuthenticatedUser(@RequestBody RegisterRequest registerRequest, @AuthenticationPrincipal UserDetails userDetails) {
@@ -88,7 +85,7 @@ public class UserController {
 
     @DeleteMapping
 //    @ResponseStatus(HttpStatus.NO_CONTENT)
-    public ResponseKey deleteUser(@PathVariable Long id) {
-        return service.deleteUser(id);
+    public ResponseEntity<ResponseKey> deleteUser(@PathVariable Long id) {
+        return ResponseEntity.ok(service.deleteUser(id));
     }
 }

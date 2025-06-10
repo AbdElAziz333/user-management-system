@@ -1,32 +1,37 @@
 spring:
   application:
     name: user-management-system-backend
-  datasource:
-    url: jdbc:postgresql://localhost:5432/users_db
-    username: aziz
-    password: aziz333
-    driver-class-name: org.postgresql.Driver
-  jpa:
-    hibernate:
-      ddl-auto: update
-      show-sql: true
-      format-sql: true
+  profiles:
+    active: dev
+  mail:
+    host: ${MAIL_HOST}
+    port: ${MAIL_PORT}
+    username: ${MAIL_E}
+    password: ${MAIL_PASS}
+    protocol: ${MAIL_PROTOCOL}
     properties:
-      hibernate.dialect: org.hibernate.dialect.PostgreSQLDialect
-#  mail:
-#    host: smtp.gmail.com
-#    port: 587
-#    username: abdelaziz524aziz@gmail.com
-#    password: jhgfdsa982_29.wasAd
-#    properties:
-#      mail:
-#        smtp:
-#          auth: true
-#          starttls:
-#            enable: true
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+          debug: true
 
 server:
-  port: 8080
+  port: ${SERVER_PORT}
+  address: 0.0.0.0
 
 jwt:
-  secret: azizazizazizazizazizazizazizaziz
+  secret: ${JWT_SECRET}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+
+logging:
+  level:
+    root: INFO
+    org.springframework.web: DEBUG
+    org.hibernate.SQL: WARN
