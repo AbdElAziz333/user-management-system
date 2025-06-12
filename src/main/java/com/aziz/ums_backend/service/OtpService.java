@@ -21,7 +21,7 @@ public class OtpService {
         // Save to redis with expiration
         redisTemplate.opsForValue().set(redisKey, otp, EXPIRATION);
 
-        emailService.sendVerificationEmail(email, otp);
+        emailService.sendEmailVerification(email, otp);
     }
 
     public boolean verifyOtp(String email, String code) {

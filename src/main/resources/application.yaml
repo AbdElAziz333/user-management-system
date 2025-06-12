@@ -29,9 +29,14 @@ management:
     web:
       exposure:
         include: health,info,metrics
+  tracing:
+    sampling:
+      probability: 1.0
 
 logging:
   level:
     root: INFO
     org.springframework.web: DEBUG
     org.hibernate.SQL: WARN
+  pattern:
+    level: "%5p [${spring.application.name:}, trace=%X{traceId:-}, span=%X{spanId:-}]"

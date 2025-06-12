@@ -7,6 +7,7 @@ import com.aziz.ums_backend.jwt.JwtUtils;
 import com.aziz.ums_backend.model.PendingUser;
 import com.aziz.ums_backend.repository.PendingUserRepository;
 import com.aziz.ums_backend.repository.UserRepository;
+import com.aziz.ums_backend.service.EmailService;
 import com.aziz.ums_backend.service.UserVerificationService;
 import com.aziz.ums_backend.service.OtpService;
 import jakarta.servlet.http.HttpServletResponse;
@@ -36,6 +37,7 @@ public class AuthController {
     private final OtpService otpService;
     private final PendingUserRepository pendingUserRepository;
     private final UserVerificationService userVerificationService;
+    private final EmailService emailService;
 
     @PostMapping("/login")
     public ResponseEntity<String> authenticateUser(@RequestBody @Valid LoginRequest loginRequest, HttpServletResponse response) {
@@ -90,6 +92,7 @@ public class AuthController {
          return ResponseEntity.badRequest().body("Invalid or expired otp.");
         }
 
+        emailService.sendEmailVerified(otpRequest.getEmail(), userRepository.findByEmail(otpRequest.getEmail()).get().getFirstName());
         return ResponseEntity.ok("Account verified and created successfully");
     }
 

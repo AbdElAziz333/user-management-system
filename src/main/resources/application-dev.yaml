@@ -18,14 +18,17 @@ spring:
       hibernate:
         format_sql: true
 
-  redis:
-    host: ${LHOST}
-    port: ${REDIS_PORT}
-    timeout: 2000ms
+  zipkin:
+    base-url: ${LHOST}
+    enabled: true
 
   data:
     mongodb:
       uri: mongodb://${LHOST}:${MONGO_PORT}/${MONGO_DB}
+    redis:
+      host: ${LHOST}
+      port: ${REDIS_PORT}
+      timeout: 2000ms
 
 app:
   frontend-url: http://localhost:3000

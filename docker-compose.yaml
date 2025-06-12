@@ -34,6 +34,15 @@ services:
       - ums_backend
     restart: unless-stopped
 
+  zipkin-tracing:
+    image: openzipkin/zipkin:latest
+    container_name: ums-zipkin
+    ports:
+      - "9411:9411"
+    networks:
+      - ums_backend
+    restart: unless-stopped
+
 volumes:
   pgdata:
   mongodbdata:

@@ -6,13 +6,16 @@ TODOs:
 - [ ] Rate Limiting
 - [ ] API Docs (Swagger)
 - [ ] Unit & Integration Testing
-- [ ] Environment Configuration
+- [x] Environment Configuration
 - [ ] 2FA
 - [x] ~~OTP (One Time Password)~~
-- [ ] Logging & Monitoring
-- [ ] Dockerizing the system
+- [ ] Logging & Monitoring (Prometheus & Grafana)
+- [X] Tracing with Zipkin
+- [x] Dockerizing the system
 - [ ] Kubernetes
 - [ ] Github Actions (CI/CD)
+- [ ] Database Migration
+- [ ] use event streaming for notifications (Apache Kafka)
 
 How the apps run behind the scenes:
 
