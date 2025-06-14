@@ -1,6 +1,5 @@
 TODOs:
 - [x] ~~Email Verification~~
-- [ ] Phone Number Verification
 - [ ] Reset Password
 - [ ] oAuth2
 - [ ] Rate Limiting
