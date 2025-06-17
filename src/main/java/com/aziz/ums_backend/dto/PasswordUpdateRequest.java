@@ -11,7 +11,7 @@ import lombok.*;
 public class PasswordUpdateRequest {
     @NotBlank
     @Size(min = 8, max = 120)
-    private String oldPassword;
+    private String currentPassword;
 
     @NotBlank
     @Size(min = 8, max = 120)
