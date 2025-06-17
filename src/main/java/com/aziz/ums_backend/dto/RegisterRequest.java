@@ -1,11 +1,15 @@
 package com.aziz.ums_backend.dto;
 
 import jakarta.validation.constraints.*;
-import lombok.Data;
+import lombok.*;
 
 import java.time.LocalDate;
 
-@Data
+//@Data
+@AllArgsConstructor
+@NoArgsConstructor
+@Getter
+@Setter
 public class RegisterRequest {
     @NotBlank(message = "Firstname is required")
     private String firstName;

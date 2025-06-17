@@ -1,7 +1,5 @@
 package com.aziz.ums_backend.util;
 
-import lombok.Getter;
-
 public enum ResponseKey {
     EMAIL_IN_USE("Email is already in use."),
     USER_REGISTERED("User registered successfully."),
@@ -10,7 +8,9 @@ public enum ResponseKey {
     USER_NOT_FOUND("User not found."),
     INVALID_INPUT("Invalid input provided."),
     SOMETHING_WENT_WRONG("Something went wrong. Please try again later."),
-    CANNOT_UPDATE_ID("User ID cannot be updated.");
+    CANNOT_UPDATE_ID("User ID cannot be updated."),
+    OLD_PASSWORD_INVALID("Old password is invalid."),
+    PASSWORD_UPDATED("Password updated successfully.");
 
     private final String message;
 

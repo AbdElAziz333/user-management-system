@@ -4,6 +4,7 @@ import com.aziz.ums_backend.model.PendingUser;
 import com.aziz.ums_backend.model.User;
 import com.aziz.ums_backend.repository.PendingUserRepository;
 import com.aziz.ums_backend.repository.UserRepository;
+import com.aziz.ums_backend.util.Role;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -30,6 +31,7 @@ public class UserVerificationService {
 
         // Create a user and store in postgresql database
         User user = userMapper.pendingUserToUser(pendingUser);
+        user.setRole(Role.ROLE_USER);
         userRepository.save(user);
         pendingUserRepository.deleteByEmail(email);
 

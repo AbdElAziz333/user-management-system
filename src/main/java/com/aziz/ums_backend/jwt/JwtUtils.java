@@ -1,8 +1,7 @@
 package com.aziz.ums_backend.jwt;
 
 import com.aziz.ums_backend.config.JwtConfig;
-import io.jsonwebtoken.JwtParser;
-import io.jsonwebtoken.Jwts;
+import io.jsonwebtoken.*;
 import io.jsonwebtoken.security.Keys;
 import jakarta.annotation.PostConstruct;
 import lombok.RequiredArgsConstructor;
@@ -12,24 +11,20 @@ import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Component;
 
 import javax.crypto.SecretKey;
+import java.nio.charset.StandardCharsets;
 import java.util.Date;
 
 @Slf4j
 @Component
 @RequiredArgsConstructor
 public class JwtUtils {
-    // each character equals 4 bits
-    // aziz = 16 bit ( 2 bytes)
-    // 256bit = 32 byte
-
-    private SecretKey secretKey;
-    private static final long EXPIRATION_TIME_MS = 1000 * 60 * 60 * 10; // 10 Hours
-    private JwtParser jwtParser;
     private final JwtConfig jwtConfig;
+    private SecretKey secretKey;
+    private JwtParser jwtParser;
 
     @PostConstruct
     public void init() {
-        secretKey = Keys.hmacShaKeyFor(jwtConfig.getSecret().getBytes());
+        secretKey = Keys.hmacShaKeyFor(jwtConfig.getSecret().getBytes(StandardCharsets.UTF_8));
         jwtParser = Jwts.parser().verifyWith(secretKey).build();
     }
 
@@ -40,7 +35,7 @@ public class JwtUtils {
         return Jwts.builder()
                 .subject(userPrincipal.getUsername())
                 .issuedAt(new Date())
-                .expiration(new Date(System.currentTimeMillis() + EXPIRATION_TIME_MS))
+                .expiration(new Date(System.currentTimeMillis() + jwtConfig.getMaxAge()))
                 .signWith(secretKey, Jwts.SIG.HS256)
                 .compact();
     }
@@ -56,9 +51,16 @@ public class JwtUtils {
         try {
             jwtParser.parseSignedClaims(token);
             return true;
-        } catch (Exception e) {
-            log.info("Invalid JWT: {}", e.getMessage());
-            return false;
+        } catch (MalformedJwtException e) {
+            log.error("Invalid JWT token: {}", e.getMessage());
+        } catch (ExpiredJwtException e) {
+            log.error("JWT token is expired: {}", e.getMessage());
+        } catch (UnsupportedJwtException e) {
+            log.error("JWT token is unsupported: {}", e.getMessage());
+        } catch (IllegalArgumentException e) {
+            log.error("JWT claims string is empty: {}", e.getMessage());
         }
+
+        return false;
     }
 }

@@ -1,18 +1,16 @@
 package com.aziz.ums_backend.config;
 
+import lombok.Getter;
+import lombok.Setter;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.context.annotation.Configuration;
 
 @Configuration
 @ConfigurationProperties(prefix = "jwt")
+@Getter
+@Setter
 public class JwtConfig {
     private String secret;
-
-    public String getSecret() {
-        return this.secret;
-    }
-
-    public void setSecret(String secret) {
-        this.secret = secret;
-    }
+    private String cookieName;
+    private long maxAge;
 }

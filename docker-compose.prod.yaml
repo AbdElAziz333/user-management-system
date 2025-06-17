@@ -7,13 +7,6 @@ services:
       - "8080:8080"
     env_file:
       - .env
-#    depends_on:
-#      postgres-db:
-#        condition: service_started
-#      redis-cache:
-#        condition: service_healthy
-#      mongodb-pending:
-#        condition: service_started
     networks:
       - ums_backend
     restart: unless-stopped
@@ -21,8 +14,6 @@ services:
   frontend:
     build:
       context: ../ums-frontend/
-      args:
-        VITE_SERVER_URL: http://localhost:8080
     image: ums-frontend
     container_name: ums-frontend
     ports:
@@ -50,11 +41,6 @@ services:
     networks:
       - ums_backend
     restart: unless-stopped
-#    healthcheck:
-#      test: ["CMD", "redis-cli", "ping"]
-#      interval: 5s
-#      timeout: 3s
-#      retries: 5
 
   mongodb-pending:
     image: mongo:latest

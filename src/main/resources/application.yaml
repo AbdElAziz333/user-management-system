@@ -2,7 +2,9 @@ spring:
   application:
     name: user-management-system-backend
   profiles:
-    active: dev
+    active: prod
+  web:
+    log-request-details: false  # or true if in dev only
   mail:
     host: ${MAIL_HOST}
     port: ${MAIL_PORT}
@@ -23,6 +25,8 @@ server:
 
 jwt:
   secret: ${JWT_SECRET}
+  cookieName: ${JWT_COOKIE_NAME}
+  maxAge: ${JWT_MAX_AGE}
 
 management:
   endpoints:
@@ -36,7 +40,8 @@ management:
 logging:
   level:
     root: INFO
-    org.springframework.web: DEBUG
+    org.springframework.web: INFO
     org.hibernate.SQL: WARN
   pattern:
-    level: "%5p [${spring.application.name:}, trace=%X{traceId:-}, span=%X{spanId:-}]"
+    console: "%d{yyyy-MM-dd HH:mm:ss} %-5level [%thread] [%X{traceId:-}] %logger{36} - %msg%n"
+#    console: "%-5level [%thread] [%X{traceId:-}] %logger{36} - %msg%n"

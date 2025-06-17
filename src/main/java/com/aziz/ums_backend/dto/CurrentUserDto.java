@@ -1,17 +1,21 @@
 package com.aziz.ums_backend.dto;
 
-import lombok.AllArgsConstructor;
-import lombok.Data;
+import com.aziz.ums_backend.util.Role;
+import lombok.*;
 
 import java.time.LocalDate;
 
 @Data
+@Builder
 @AllArgsConstructor
+@NoArgsConstructor
 public class CurrentUserDto {
+    private Long id;
     private String firstName;
     private String lastName;
     private String email;
     private String gender;
+    private Role role;
     private LocalDate dateOfBirth;
     private LocalDate registeredAt;
 }

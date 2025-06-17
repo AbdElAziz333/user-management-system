@@ -25,4 +25,12 @@ public class EmailService {
         message.setText(String.format("Thanks %s for using our services! We hope you like it!", firstName));
         mailSender.send(message);
     }
+
+    public void sendPasswordChangeVerification(String to) {
+        SimpleMailMessage message = new SimpleMailMessage();
+        message.setTo(to);
+        message.setSubject("Password Change Notification | UMS");
+        message.setText(String.format("Verification tells you that you changed your password."));
+        mailSender.send(message);
+    }
 }

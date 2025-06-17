@@ -1,91 +1,77 @@
 package com.aziz.ums_backend.controller;
 
-import com.aziz.ums_backend.dto.CurrentUserDto;
-import com.aziz.ums_backend.dto.RegisterRequest;
+import com.aziz.ums_backend.dto.*;
 import com.aziz.ums_backend.model.User;
 import com.aziz.ums_backend.repository.UserRepository;
+import com.aziz.ums_backend.service.AuthService;
 import com.aziz.ums_backend.service.UserService;
-import com.aziz.ums_backend.util.ResponseKey;
+import com.aziz.ums_backend.util.exceptions.ResourceNotFoundException;
+import jakarta.servlet.http.HttpServletResponse;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
-import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.security.access.prepost.PreAuthorize;
-import org.springframework.security.core.Authentication;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
-import java.util.Optional;
 
 @RestController
-@RequestMapping("/users")
+@RequestMapping("/api/users")
 @RequiredArgsConstructor
 public class UserController {
     private final UserService service;
     private final UserRepository repository;
+    private final AuthService authService;
 
-    @GetMapping("/myprofile")
-    public ResponseEntity<?> getCurrentUser(Authentication authentication) {
-        String email = authentication.getName();
-        Optional<User> userOptional = repository.findByEmail(email);
+    @GetMapping("/my-profile")
+    public ResponseEntity<ApiResponse<CurrentUserDto>> getCurrentUser(
+            @AuthenticationPrincipal UserDetails userDetails) {
+        String email = userDetails.getUsername();
+        User user = repository.findByEmail(email).orElseThrow(() -> new ResourceNotFoundException("User not found"));
 
-        if (userOptional.isPresent()) {
-            User user = userOptional.get();
+        CurrentUserDto dto = CurrentUserDto.builder()
+                .id(user.getId())
+                .firstName(user.getFirstName())
+                .lastName(user.getLastName())
+                .email(user.getEmail())
+                .gender(user.getGender())
+                .role(user.getRole())
+                .dateOfBirth(user.getDateOfBirth())
+                .registeredAt(user.getRegisteredAt())
+                .build();
 
-            CurrentUserDto dto = new CurrentUserDto(
-                    user.getFirstName(),
-                    user.getLastName(),
-                    user.getEmail(),
-                    user.getGender(),
-                    user.getDateOfBirth(),
-                    user.getRegisteredAt()
-            );
+        return ResponseEntity.ok(ApiResponse.success(dto));
+    }
 
-            return ResponseEntity.ok(dto);
-        }
+    @PutMapping("/my-profile")
+    public ResponseEntity<ApiResponse<String>> updateUserProfile(@Valid @RequestBody ProfileUpdateRequest request, @AuthenticationPrincipal UserDetails userDetails) {
+        service.updateUserProfile(request, userDetails);
+        return ResponseEntity.ok(ApiResponse.success("Profile updated successfully"));
+    }
 
-        return ResponseEntity.status(HttpStatus.NOT_FOUND).body("User not found");
+    @PutMapping("/my-password")
+    public ResponseEntity<ApiResponse<String>> updateUserPassword(@Valid @RequestBody PasswordUpdateRequest request, @AuthenticationPrincipal UserDetails userDetails) {
+        service.updateUserPassword(request, userDetails);
+        return ResponseEntity.ok(ApiResponse.success("Password updated successfully"));
     }
 
     @GetMapping
-    @PreAuthorize("hasRole('ADMIN')")
-    public ResponseEntity<List<User>> getAllUsers() {
-        List<User> users = service.getAllUsers();
-
-        return users.isEmpty()
-                ? ResponseEntity.noContent().build()
-                : ResponseEntity.ok(users);
+    public ResponseEntity<ApiResponse<List<UserDto>>> getAllUsers() {
+        List<UserDto> users = service.getAllUsers();
+        return ResponseEntity.ok(ApiResponse.success(users));
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<User> getUserById(@PathVariable Long id) {
-        return ResponseEntity.ok(service.getUserById(id));
+    public ResponseEntity<ApiResponse<UserDto>> getUserById(@PathVariable Long id) {
+        UserDto user = service.getUserById(id);
+        return ResponseEntity.ok(ApiResponse.success(user));
     }
 
-    @PostMapping
-    public ResponseEntity<ResponseKey> registerUser(@Valid @RequestBody RegisterRequest registerRequest) {
-        return ResponseEntity.status(HttpStatus.CREATED).body(service.registerUser(registerRequest));
-    }
-
-//    @PutMapping
-//    public ResponseEntity<ResponseKey> updateUser(@PathVariable Long id, @Valid @RequestBody UpdateRequest updateRequest) {
-//        return ResponseEntity.ok(service.updateUser(id, updateRequest));
-//    }
-
-//    @PutMapping("/update/{id}")
-//    public ResponseEntity<?> updateAuthenticatedUser(@RequestBody RegisterRequest registerRequest, @AuthenticationPrincipal UserDetails userDetails) {
-//        User existingUser = repository.findByEmail(userDetails.getUsername())
-//                .orElseThrow(() -> new UsernameNotFoundException("User not found"));
-//
-//        service.applyUpdatedFields(existingUser, registerRequest);
-//        repository.save(existingUser);
-//
-//        return ResponseEntity.ok("User Updated Successfully");
-//    }
-
-    @DeleteMapping
-//    @ResponseStatus(HttpStatus.NO_CONTENT)
-    public ResponseEntity<ResponseKey> deleteUser(@PathVariable Long id) {
-        return ResponseEntity.ok(service.deleteUser(id));
+    @DeleteMapping("/{id}")
+    public ResponseEntity<ApiResponse<String>> deleteUser(@PathVariable Long id, HttpServletResponse response) {
+        authService.clearJwtCookie(response);
+        service.deleteUser(id);
+        return ResponseEntity.ok(ApiResponse.success("User deleted successfully"));
     }
 }

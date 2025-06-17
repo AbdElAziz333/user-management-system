@@ -1,20 +1,22 @@
 package com.aziz.ums_backend.model;
 
+import com.aziz.ums_backend.util.Role;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.*;
-import lombok.AllArgsConstructor;
-import lombok.Data;
-import lombok.NoArgsConstructor;
+import lombok.*;
 import org.springframework.data.annotation.CreatedDate;
+import org.springframework.data.annotation.LastModifiedDate;
 import org.springframework.data.jpa.domain.support.AuditingEntityListener;
 
 import java.time.LocalDate;
 
 @Entity
 @Table(name = "users")
-@Data
-@NoArgsConstructor
+@Getter
+@Setter
+@Builder
 @AllArgsConstructor
+@NoArgsConstructor
 @EntityListeners(AuditingEntityListener.class)
 public class User {
     @Id
@@ -22,37 +24,39 @@ public class User {
     private Long id;
 
     @NotBlank
-    @Column(nullable = false, length = 50)
     @Size(max = 50)
     private String firstName;
 
     @NotBlank
-    @Column(nullable = false, length = 50)
     @Size(max = 50)
     private String lastName;
 
-    @NotBlank
-    @Column(nullable = false, unique = true, length = 50)
-    @Size(max = 50)
     @Email
+    @NotBlank
+    @Size(max = 50)
+    @Column(unique = true)
     private String email;
 
     @NotBlank
-    @Column(nullable = false)
     @Size(min = 8, max = 120)
     private String password;
 
     @NotBlank
     @Size(max = 20)
-    @Column(nullable = false, length = 20)
     private String gender;
+
+    @Enumerated(EnumType.STRING)
+    @Builder.Default
+    private Role role = Role.ROLE_USER;
 
     @Past
     @NotNull
-    @Column(nullable = false)
     private LocalDate dateOfBirth;
 
     @CreatedDate
-    @Column(nullable = false, updatable = false)
+    @Column(updatable = false)
     private LocalDate registeredAt;
+
+    @LastModifiedDate
+    private LocalDate updatedAt;
 }
