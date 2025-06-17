@@ -10,48 +10,46 @@ import java.time.Duration;
 @Service
 @RequiredArgsConstructor
 public class OtpService {
+    private static final Duration OTP_EXPIRATION = Duration.ofMinutes(10);
+    private static final String OTP_PREFIX = "OTP:";
+    private static final int OTP_LENGTH = 6;
+
     private final RedisTemplate<String, String> redisTemplate;
     private final EmailService emailService;
-    private static final Duration EXPIRATION = Duration.ofMinutes(10);
 
     public void sendOtpToEmail(String email) {
         String otp = generateOtp();
-        String redisKey = "OTP:" + email;
+        String redisKey = getRedisKey(email);
 
-        // Save to redis with expiration
-        redisTemplate.opsForValue().set(redisKey, otp, EXPIRATION);
-
+        redisTemplate.opsForValue().set(redisKey, otp, OTP_EXPIRATION);
         emailService.sendEmailVerification(email, otp);
     }
 
     public boolean verifyOtp(String email, String code) {
-        String redisKey = "OTP:" + email;
+        String redisKey = getRedisKey(email);
         String storedOtp = redisTemplate.opsForValue().get(redisKey);
 
-        if (storedOtp != null && storedOtp.equals(code)) {
+        boolean isValid = storedOtp != null && storedOtp.equals(code);
+
+        if (isValid) {
             redisTemplate.delete(redisKey);
-            return true;
         }
 
-        return false;
+        return isValid;
     }
 
     public String generateOtp() {
         SecureRandom random = new SecureRandom();
-        int otp = 100000 + random.nextInt(900000);
-        return String.valueOf(otp);
+        StringBuilder otp = new StringBuilder();
+
+        for (int i = 0; i < OTP_LENGTH; i++) {
+            otp.append(random.nextInt(10));
+        }
+
+        return otp.toString();
     }
 
-//    public void saveOtp(String email, String token) {
-//        redisTemplate.opsForValue().set(email, token, EXPIRATION);
-//    }
-//
-//    public boolean isOtpValid(String email, String token) {
-//        String savedToken = redisTemplate.opsForValue().get(email);
-//        return token.equals(savedToken);
-//    }
-//
-//    public void deleteOtp(String email) {
-//        redisTemplate.delete(email);
-//    }
+    private String getRedisKey(String email) {
+        return OTP_PREFIX + email;
+    }
 }
