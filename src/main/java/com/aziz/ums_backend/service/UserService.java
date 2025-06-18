@@ -87,6 +87,7 @@ public class UserService {
         if (!repository.existsById(id)) {
             throw new ResourceNotFoundException("User not found with id: " + id);
         }
+
         repository.deleteById(id);
     }
 }

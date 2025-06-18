@@ -1,6 +1,6 @@
 TODOs:
 - [x] ~~Email Verification~~
-- [X] Reset Password
+- [x] ~~Reset Password~~
 - [ ] oAuth2
 - [ ] Rate Limiting
 - [ ] API Docs (Swagger)
