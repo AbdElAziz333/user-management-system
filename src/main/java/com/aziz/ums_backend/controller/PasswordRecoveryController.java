@@ -14,12 +14,12 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
-@RequestMapping("/auth")
+@RequestMapping("/password-recovery")
 @RequiredArgsConstructor
 public class PasswordRecoveryController {
     private final PasswordRecoveryService passwordRecoveryService;
 
-    @PutMapping("/forget-password/request")
+    @PutMapping("/forget-password")
     public ResponseEntity<ApiResponse<String>> forgetPassword(@Valid @RequestBody ForgetPasswordRequest request) {
         passwordRecoveryService.forgetPassword(request.getEmail());
         return ResponseEntity.ok(ApiResponse.success("Verification token sent to your email"));
