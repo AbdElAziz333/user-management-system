@@ -1,15 +1,12 @@
 package com.aziz.ums_backend.dto;
 
-import com.aziz.ums_backend.util.Role;
 import lombok.AllArgsConstructor;
-import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
 import java.time.LocalDate;
 
 @Data
-@Builder
 @AllArgsConstructor
 @NoArgsConstructor
 public class UserDto {
@@ -19,6 +16,4 @@ public class UserDto {
     private String email;
     private String gender;
     private LocalDate dateOfBirth;
-    private LocalDate registeredAt;
-    private Role role;
 }

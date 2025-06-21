@@ -1,4 +1,4 @@
-package com.aziz.ums_backend.jwt;
+package com.aziz.ums_backend.service;
 
 import com.aziz.ums_backend.config.JwtConfig;
 import io.jsonwebtoken.*;
@@ -8,16 +8,16 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.userdetails.UserDetails;
-import org.springframework.stereotype.Component;
+import org.springframework.stereotype.Service;
 
 import javax.crypto.SecretKey;
 import java.nio.charset.StandardCharsets;
 import java.util.Date;
 
 @Slf4j
-@Component
+@Service
 @RequiredArgsConstructor
-public class JwtUtils {
+public class JwtService {
     private final JwtConfig jwtConfig;
     private SecretKey secretKey;
     private JwtParser jwtParser;
@@ -28,7 +28,6 @@ public class JwtUtils {
         jwtParser = Jwts.parser().verifyWith(secretKey).build();
     }
 
-    // Create a signed JWT with optional claims
     public String generateToken(Authentication authentication) {
         UserDetails userPrincipal = (UserDetails) authentication.getPrincipal();
 

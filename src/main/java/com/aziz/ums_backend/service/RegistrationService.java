@@ -4,13 +4,17 @@ import com.aziz.ums_backend.model.PendingUser;
 import com.aziz.ums_backend.model.User;
 import com.aziz.ums_backend.repository.PendingUserRepository;
 import com.aziz.ums_backend.repository.UserRepository;
+import com.aziz.ums_backend.util.EmailMessageSender;
 import com.aziz.ums_backend.util.Role;
+import com.aziz.ums_backend.util.UserMapper;
+import com.aziz.ums_backend.util.exceptions.ResourceNotFoundException;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.stereotype.Service;
 
 import java.security.SecureRandom;
 import java.time.Duration;
+import java.util.Optional;
 
 @Service
 @RequiredArgsConstructor
@@ -20,32 +24,28 @@ public class RegistrationService {
     private static final int OTP_LENGTH = 6;
 
     private final RedisTemplate<String, String> redisTemplate;
-    private final EmailService emailService;
-
+    private final EmailMessageSender emailMessageSender;
     private final PendingUserRepository pendingUserRepository;
     private final UserRepository userRepository;
     private final UserMapper userMapper;
 
-    public boolean verifyAndCreateUser(String email, String code) {
-        // 1. Check code validity from Redis
+    public void verifyAndCreateUser(String email, String code) {
         if (!verifyOtp(email, code)) {
-            return false;
+            return;
         }
 
-        // 2. Fetch user data from MongoDB
-        PendingUser pendingUser = pendingUserRepository.findByEmail(email)
-                .orElse(null);
-        if (pendingUser == null) {
-            return false;
+        Optional<PendingUser> pendingUserOptional = pendingUserRepository.findByEmail(email);
+
+        if (pendingUserOptional.isEmpty()) {
+            throw new ResourceNotFoundException("User not found with email: " + email);
         }
 
-        // Create a user and store in postgresql database
-        User user = userMapper.pendingUserToUser(pendingUser);
+        User user = userMapper.pendingUserToUser(pendingUserOptional.get());
         user.setRole(Role.ROLE_USER);
         userRepository.save(user);
         pendingUserRepository.deleteByEmail(email);
 
-        return true;
+        emailMessageSender.sendEmailVerified(user.getEmail(), user.getFirstName());
     }
 
     public void sendOtpToEmail(String email) {
@@ -53,7 +53,7 @@ public class RegistrationService {
         String redisKey = getRedisKey(email);
 
         redisTemplate.opsForValue().set(redisKey, otp, OTP_EXPIRATION);
-        emailService.sendEmailVerification(email, otp);
+        emailMessageSender.sendEmailVerification(email, otp);
     }
 
     public boolean verifyOtp(String email, String code) {

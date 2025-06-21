@@ -25,8 +25,7 @@ public class UserController {
     private final AuthService authService;
 
     @GetMapping("/my-profile")
-    public ResponseEntity<ApiResponse<CurrentUserDto>> getCurrentUser(
-            @AuthenticationPrincipal UserDetails userDetails) {
+    public ResponseEntity<ApiResponse<CurrentUserDto>> getCurrentUser(@AuthenticationPrincipal UserDetails userDetails) {
         String email = userDetails.getUsername();
         User user = repository.findByEmail(email).orElseThrow(() -> new ResourceNotFoundException("User not found"));
 

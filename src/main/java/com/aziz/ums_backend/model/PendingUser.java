@@ -4,7 +4,9 @@ import jakarta.persistence.EntityListeners;
 import jakarta.persistence.Id;
 import lombok.*;
 import org.springframework.data.annotation.CreatedDate;
+import org.springframework.data.annotation.LastModifiedDate;
 import org.springframework.data.jpa.domain.support.AuditingEntityListener;
+import org.springframework.data.mongodb.core.index.Indexed;
 import org.springframework.data.mongodb.core.mapping.Document;
 
 import java.time.LocalDate;
@@ -22,12 +24,16 @@ public class PendingUser {
     private String firstName;
     private String lastName;
 
-//    @Indexed(unique = true)
+    @Indexed(unique = true)
     private String email;
     private String password;
     private String gender;
     private LocalDate dateOfBirth;
 
+    @Indexed(expireAfter = "15m")
     @CreatedDate
     private LocalDate createdAt;
+
+    @LastModifiedDate
+    private LocalDate updatedAt;
 }

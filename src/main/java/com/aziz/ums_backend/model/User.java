@@ -14,7 +14,6 @@ import java.time.LocalDate;
 @Table(name = "users")
 @Getter
 @Setter
-@Builder
 @AllArgsConstructor
 @NoArgsConstructor
 @EntityListeners(AuditingEntityListener.class)
@@ -46,7 +45,6 @@ public class User {
     private String gender;
 
     @Enumerated(EnumType.STRING)
-    @Builder.Default
     private Role role = Role.ROLE_USER;
 
     @Past

@@ -6,7 +6,6 @@ import com.aziz.ums_backend.dto.RegisterRequest;
 import com.aziz.ums_backend.model.PendingUser;
 import com.aziz.ums_backend.repository.PendingUserRepository;
 import com.aziz.ums_backend.repository.UserRepository;
-import com.aziz.ums_backend.service.EmailService;
 import com.aziz.ums_backend.service.RegistrationService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -26,7 +25,6 @@ public class RegistrationController {
     private final UserRepository userRepository;
     private final PasswordEncoder passwordEncoder;
     private final PendingUserRepository pendingUserRepository;
-    private final EmailService emailService;
 
     @PostMapping("/signup")
     public ResponseEntity<ApiResponse<String>> signupUser(@Valid @RequestBody RegisterRequest registerRequest) {
@@ -52,13 +50,7 @@ public class RegistrationController {
 
     @PostMapping("/otp")
     public ResponseEntity<ApiResponse<String>> verifyUser(@RequestBody @Valid OtpRequest otpRequest) {
-        boolean result = registrationService.verifyAndCreateUser(otpRequest.getEmail(), otpRequest.getOtp());
-
-        if (!result) {
-            return ResponseEntity.badRequest().body(ApiResponse.error("Invalid or expired OTP"));
-        }
-
-        emailService.sendEmailVerified(otpRequest.getEmail(), userRepository.findByEmail(otpRequest.getEmail()).orElseThrow().getFirstName());
+        registrationService.verifyAndCreateUser(otpRequest.getEmail(), otpRequest.getOtp());
         return ResponseEntity.ok(ApiResponse.success("Account verified and created successfully"));
     }
 }

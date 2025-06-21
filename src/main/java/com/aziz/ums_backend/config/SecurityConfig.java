@@ -1,10 +1,9 @@
 package com.aziz.ums_backend.config;
 
-import com.aziz.ums_backend.jwt.JwtAuthenticationFilter;
-import com.aziz.ums_backend.jwt.JwtUtils;
-import com.aziz.ums_backend.service.UserDetailsServiceImpl;
+import com.aziz.ums_backend.security.JwtAuthenticationFilter;
+import com.aziz.ums_backend.service.JwtService;
+import com.aziz.ums_backend.security.UserDetailsServiceImpl;
 import lombok.RequiredArgsConstructor;
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpStatus;
@@ -31,11 +30,9 @@ import java.util.List;
 @EnableMethodSecurity
 @RequiredArgsConstructor
 public class SecurityConfig {
-    private final JwtUtils jwtUtils;
+    private final JwtService jwtService;
     private final UserDetailsServiceImpl userDetailsServiceImpl;
-
-    @Value("${app.frontend-url}")
-    private String allowedOrigin;
+    private final WebConfig webConfig;
 
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
@@ -48,14 +45,14 @@ public class SecurityConfig {
                         .requestMatchers("/auth/logout", "/api/users/**").authenticated()
                         .anyRequest().authenticated()
                 )
-                .addFilterBefore(new JwtAuthenticationFilter(jwtUtils, userDetailsServiceImpl), UsernamePasswordAuthenticationFilter.class)
+                .addFilterBefore(new JwtAuthenticationFilter(jwtService, userDetailsServiceImpl), UsernamePasswordAuthenticationFilter.class)
                 .exceptionHandling(exception -> exception.authenticationEntryPoint(new HttpStatusEntryPoint(HttpStatus.UNAUTHORIZED)));
         return http.build();
     }
 
     private CorsConfigurationSource corsConfigurationSource() {
         CorsConfiguration corsConfiguration = new CorsConfiguration();
-        corsConfiguration.setAllowedOrigins(List.of(allowedOrigin));
+        corsConfiguration.setAllowedOrigins(List.of(webConfig.allowedOrigin));
         corsConfiguration.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE", "PATCH", "OPTIONS"));
         corsConfiguration.setAllowedHeaders(List.of("*"));
         corsConfiguration.setAllowCredentials(true);

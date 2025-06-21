@@ -1,4 +1,4 @@
-package com.aziz.ums_backend.service;
+package com.aziz.ums_backend.security;
 
 import com.aziz.ums_backend.model.User;
 import com.aziz.ums_backend.repository.UserRepository;

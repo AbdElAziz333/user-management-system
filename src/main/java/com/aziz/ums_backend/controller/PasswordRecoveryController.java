@@ -4,7 +4,6 @@ import com.aziz.ums_backend.dto.ApiResponse;
 import com.aziz.ums_backend.dto.ForgetPasswordRequest;
 import com.aziz.ums_backend.dto.ResetPasswordRequest;
 import com.aziz.ums_backend.service.PasswordRecoveryService;
-import com.aziz.ums_backend.util.exceptions.InvalidTokenException;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
@@ -27,8 +26,7 @@ public class PasswordRecoveryController {
 
     @PutMapping("/reset-password")
     public ResponseEntity<ApiResponse<String>> resetPassword(@Valid @RequestBody ResetPasswordRequest request) {
-        boolean success = passwordRecoveryService.verifyAndResetPassword(request.getEmail(), request.getToken(), request.getNewPassword());
-        if (!success) throw new InvalidTokenException("Invalid or expired token");
+        passwordRecoveryService.verifyAndResetPassword(request.getEmail(), request.getToken(), request.getNewPassword());
         return ResponseEntity.ok(ApiResponse.success("Password reset successfully"));
     }
 }

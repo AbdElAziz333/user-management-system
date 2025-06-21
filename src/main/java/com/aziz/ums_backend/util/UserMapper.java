@@ -1,11 +1,12 @@
-package com.aziz.ums_backend.service;
+package com.aziz.ums_backend.util;
 
 import com.aziz.ums_backend.dto.RegisterRequest;
+import com.aziz.ums_backend.dto.UserDto;
 import com.aziz.ums_backend.model.PendingUser;
 import com.aziz.ums_backend.model.User;
-import org.springframework.stereotype.Service;
+import org.springframework.stereotype.Component;
 
-@Service
+@Component
 public class UserMapper {
     public User requestToUser(RegisterRequest request) {
         User user = new User();
@@ -27,7 +28,18 @@ public class UserMapper {
         user.setGender(pendingUser.getGender());
         user.setDateOfBirth(pendingUser.getDateOfBirth());
         user.setRegisteredAt(pendingUser.getCreatedAt());
+        user.setUpdatedAt(pendingUser.getUpdatedAt());
 
         return user;
+    }
+
+    public UserDto userToUserDTO(User user) {
+        UserDto userDto = new UserDto();
+        userDto.setFirstName(user.getFirstName());
+        userDto.setLastName(user.getLastName());
+        userDto.setEmail(user.getEmail());
+        userDto.setGender(user.getGender());
+        userDto.setDateOfBirth(user.getDateOfBirth());
+        return userDto;
     }
 }

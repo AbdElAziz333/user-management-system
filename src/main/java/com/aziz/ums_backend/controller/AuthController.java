@@ -2,7 +2,7 @@ package com.aziz.ums_backend.controller;
 
 import com.aziz.ums_backend.config.JwtConfig;
 import com.aziz.ums_backend.dto.*;
-import com.aziz.ums_backend.jwt.JwtUtils;
+import com.aziz.ums_backend.service.JwtService;
 import com.aziz.ums_backend.service.*;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.validation.Valid;
@@ -26,7 +26,7 @@ import java.time.Duration;
 public class AuthController {
     private final AuthenticationManager authenticationManager;
     private final AuthService authService;
-    private final JwtUtils jwtUtils;
+    private final JwtService jwtService;
     private final JwtConfig jwtConfig;
 
     @PostMapping("/login")
@@ -39,7 +39,7 @@ public class AuthController {
         );
 
         SecurityContextHolder.getContext().setAuthentication(authentication);
-        String jwt = jwtUtils.generateToken(authentication);
+        String jwt = jwtService.generateToken(authentication);
         ResponseCookie cookie = ResponseCookie.from(jwtConfig.getCookieName(), jwt)
                 .httpOnly(true)
                 .secure(true)

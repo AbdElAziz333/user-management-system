@@ -1,13 +1,13 @@
-package com.aziz.ums_backend.service;
+package com.aziz.ums_backend.util;
 
 import lombok.RequiredArgsConstructor;
 import org.springframework.mail.SimpleMailMessage;
 import org.springframework.mail.javamail.JavaMailSender;
-import org.springframework.stereotype.Service;
+import org.springframework.stereotype.Component;
 
-@Service
+@Component
 @RequiredArgsConstructor
-public class EmailService {
+public class EmailMessageSender {
     private final JavaMailSender mailSender;
 
     public void sendEmailVerification(String to, String otp) {
@@ -34,11 +34,11 @@ public class EmailService {
         Hi %s,
         We received a password reset request for your account.
         Click the link below to reset your password (valid for 10 minutes):
-        
+       \s
         %s
 
         If you didn't request this, you can ignore this email.
-    """, firstName, resetLink));
+   \s""", firstName, resetLink));
         mailSender.send(message);
     }
 }
