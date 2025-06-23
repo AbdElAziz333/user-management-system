@@ -33,3 +33,6 @@ spring:
 
 app:
   frontend-url: http://localhost:3000
+  oauth2:
+    success-redirect: http://localhost:3000/oauth2/success
+    failure-redirect: http://localhost:3000/oauth2/failure

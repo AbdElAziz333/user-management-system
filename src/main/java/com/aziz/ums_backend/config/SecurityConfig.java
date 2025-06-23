@@ -1,6 +1,9 @@
 package com.aziz.ums_backend.config;
 
 import com.aziz.ums_backend.security.JwtAuthenticationFilter;
+import com.aziz.ums_backend.security.OAuth2FailureHandler;
+import com.aziz.ums_backend.security.OAuth2SuccessHandler;
+import com.aziz.ums_backend.service.CustomOAuth2UserService;
 import com.aziz.ums_backend.service.JwtService;
 import com.aziz.ums_backend.security.UserDetailsServiceImpl;
 import lombok.RequiredArgsConstructor;
@@ -33,6 +36,9 @@ public class SecurityConfig {
     private final JwtService jwtService;
     private final UserDetailsServiceImpl userDetailsServiceImpl;
     private final WebConfig webConfig;
+    private final CustomOAuth2UserService customOAuth2UserService;
+    private final OAuth2SuccessHandler oAuth2SuccessHandler;
+    private final OAuth2FailureHandler oAuth2FailureHandler;
 
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
@@ -44,6 +50,12 @@ public class SecurityConfig {
                         .requestMatchers("/register/**", "/password-recovery/**", "/auth/login").permitAll()
                         .requestMatchers("/auth/logout", "/api/users/**").authenticated()
                         .anyRequest().authenticated()
+                )
+                .oauth2Login(oauth2 -> oauth2
+                        .authorizationEndpoint(endpoint -> endpoint.baseUri("/oauth2/authorize"))
+                        .userInfoEndpoint(userInfo -> userInfo.userService(customOAuth2UserService))
+                        .successHandler(oAuth2SuccessHandler)
+                        .failureHandler(oAuth2FailureHandler)
                 )
                 .addFilterBefore(new JwtAuthenticationFilter(jwtService, userDetailsServiceImpl), UsernamePasswordAuthenticationFilter.class)
                 .exceptionHandling(exception -> exception.authenticationEntryPoint(new HttpStatusEntryPoint(HttpStatus.UNAUTHORIZED)));

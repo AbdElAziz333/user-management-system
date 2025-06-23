@@ -3,9 +3,10 @@ package com.aziz.ums_backend.controller;
 import com.aziz.ums_backend.dto.*;
 import com.aziz.ums_backend.model.User;
 import com.aziz.ums_backend.repository.UserRepository;
-import com.aziz.ums_backend.service.AuthService;
+import com.aziz.ums_backend.service.JwtService;
 import com.aziz.ums_backend.service.UserService;
 import com.aziz.ums_backend.util.exceptions.ResourceNotFoundException;
+import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -22,7 +23,7 @@ import java.util.List;
 public class UserController {
     private final UserService service;
     private final UserRepository repository;
-    private final AuthService authService;
+    private final JwtService jwtService;
 
     @GetMapping("/my-profile")
     public ResponseEntity<ApiResponse<CurrentUserDto>> getCurrentUser(@AuthenticationPrincipal UserDetails userDetails) {
@@ -43,6 +44,26 @@ public class UserController {
         return ResponseEntity.ok(ApiResponse.success(dto));
     }
 
+    @GetMapping
+    public ResponseEntity<ApiResponse<List<UserDto>>> getAllUsers() {
+        List<UserDto> users = service.getAllUsers();
+        return ResponseEntity.ok(ApiResponse.success(users));
+    }
+
+    @GetMapping("/{id}")
+    public ResponseEntity<ApiResponse<UserDto>> getUserById(@PathVariable Long id, HttpServletRequest request) {
+        System.out.println("Session: " + request.getSession());
+        UserDto user = service.getUserById(id);
+        return ResponseEntity.ok(ApiResponse.success(user));
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<ApiResponse<String>> deleteUser(@PathVariable Long id, HttpServletResponse response) {
+        jwtService.clearJwtCookie(response);
+        service.deleteUser(id);
+        return ResponseEntity.ok(ApiResponse.success("User deleted successfully"));
+    }
+
     @PutMapping("/my-profile")
     public ResponseEntity<ApiResponse<String>> updateUserProfile(@Valid @RequestBody ProfileUpdateRequest request, @AuthenticationPrincipal UserDetails userDetails) {
         service.updateUserProfile(request, userDetails);
@@ -53,24 +74,5 @@ public class UserController {
     public ResponseEntity<ApiResponse<String>> updateUserPassword(@Valid @RequestBody PasswordUpdateRequest request, @AuthenticationPrincipal UserDetails userDetails) {
         service.updateUserPassword(request, userDetails);
         return ResponseEntity.ok(ApiResponse.success("Password updated successfully"));
-    }
-
-    @GetMapping
-    public ResponseEntity<ApiResponse<List<UserDto>>> getAllUsers() {
-        List<UserDto> users = service.getAllUsers();
-        return ResponseEntity.ok(ApiResponse.success(users));
-    }
-
-    @GetMapping("/{id}")
-    public ResponseEntity<ApiResponse<UserDto>> getUserById(@PathVariable Long id) {
-        UserDto user = service.getUserById(id);
-        return ResponseEntity.ok(ApiResponse.success(user));
-    }
-
-    @DeleteMapping("/{id}")
-    public ResponseEntity<ApiResponse<String>> deleteUser(@PathVariable Long id, HttpServletResponse response) {
-        authService.clearJwtCookie(response);
-        service.deleteUser(id);
-        return ResponseEntity.ok(ApiResponse.success("User deleted successfully"));
     }
 }

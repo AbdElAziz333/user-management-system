@@ -4,6 +4,7 @@ import com.aziz.ums_backend.model.PendingUser;
 import com.aziz.ums_backend.model.User;
 import com.aziz.ums_backend.repository.PendingUserRepository;
 import com.aziz.ums_backend.repository.UserRepository;
+import com.aziz.ums_backend.util.AuthProvider;
 import com.aziz.ums_backend.util.EmailMessageSender;
 import com.aziz.ums_backend.util.Role;
 import com.aziz.ums_backend.util.UserMapper;
@@ -42,6 +43,7 @@ public class RegistrationService {
 
         User user = userMapper.pendingUserToUser(pendingUserOptional.get());
         user.setRole(Role.ROLE_USER);
+        user.setAuthProvider(AuthProvider.LOCAL);
         userRepository.save(user);
         pendingUserRepository.deleteByEmail(email);
 

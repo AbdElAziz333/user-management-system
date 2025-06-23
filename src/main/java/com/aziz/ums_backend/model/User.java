@@ -1,5 +1,6 @@
 package com.aziz.ums_backend.model;
 
+import com.aziz.ums_backend.util.AuthProvider;
 import com.aziz.ums_backend.util.Role;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.*;
@@ -26,7 +27,6 @@ public class User {
     @Size(max = 50)
     private String firstName;
 
-    @NotBlank
     @Size(max = 50)
     private String lastName;
 
@@ -36,19 +36,22 @@ public class User {
     @Column(unique = true)
     private String email;
 
-    @NotBlank
-    @Size(min = 8, max = 120)
     private String password;
 
-    @NotBlank
+//    @NotBlank
     @Size(max = 20)
     private String gender;
 
     @Enumerated(EnumType.STRING)
     private Role role = Role.ROLE_USER;
 
+    private String providerId;
+
+    @Enumerated(EnumType.STRING)
+    private AuthProvider authProvider;
+
     @Past
-    @NotNull
+//    @NotNull
     private LocalDate dateOfBirth;
 
     @CreatedDate
