@@ -9,7 +9,6 @@ spring:
       minimum-idle: 5
       idle-timeout: 30000
       pool-name: HikariCP
-
   jpa:
     hibernate:
       ddl-auto: update
@@ -17,15 +16,9 @@ spring:
     properties:
       hibernate:
         format_sql: false
-
-  zipkin:
-    base-url: ${ZIPKIN_HOST}
-    enabled: true
-
   data:
     mongodb:
       uri: mongodb://${MONGO_HOST}:${MONGO_PORT}/${MONGO_DB}
-
     redis:
       host: ${REDIS_HOST}
       port: ${REDIS_PORT}
@@ -34,6 +27,11 @@ spring:
 #      client-type: lettuce
 #      lettuce:
 #        shutdown-timeout: 100ms
+
+management:
+  zipkin:
+    tracing:
+      endpoint: ${ZIPKIN_PROD_URL}
 
 app:
   frontend-url: http://frontend:3000

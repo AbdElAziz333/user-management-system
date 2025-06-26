@@ -19,10 +19,6 @@ spring:
         format_sql: false
     open-in-view: true
 
-  zipkin:
-    base-url: ${LHOST}
-    enabled: true
-
   data:
     mongodb:
       uri: mongodb://${LHOST}:${MONGO_PORT}/${MONGO_DB}
@@ -30,6 +26,11 @@ spring:
       host: ${LHOST}
       port: ${REDIS_PORT}
       timeout: 2000ms
+
+management:
+  zipkin:
+    tracing:
+      endpoint: ${ZIPKIN_DEV_URL}
 
 app:
   frontend-url: http://localhost:3000
