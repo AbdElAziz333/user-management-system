@@ -17,7 +17,7 @@ services:
     image: ums-frontend
     container_name: ums-frontend
     ports:
-      - "3000:80"
+      - "3001:80"
     networks:
       - ums_backend
     restart: unless-stopped

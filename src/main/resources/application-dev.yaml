@@ -33,7 +33,7 @@ management:
       endpoint: ${ZIPKIN_DEV_URL}
 
 app:
-  frontend-url: http://localhost:3000
+  frontend-url: http://localhost:3001
   oauth2:
-    success-redirect: http://localhost:3000/oauth2/success
-    failure-redirect: http://localhost:3000/oauth2/failure
+    success-redirect: ${app.frontend-url}/oauth2/success
+    failure-redirect: ${app.frontend-url}/oauth2/failure

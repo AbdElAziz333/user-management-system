@@ -23,10 +23,6 @@ spring:
       host: ${REDIS_HOST}
       port: ${REDIS_PORT}
       timeout: 2000ms
-#      connect-timeout: 2s
-#      client-type: lettuce
-#      lettuce:
-#        shutdown-timeout: 100ms
 
 management:
   zipkin:
@@ -34,7 +30,7 @@ management:
       endpoint: ${ZIPKIN_PROD_URL}
 
 app:
-  frontend-url: http://frontend:3000
+  frontend-url: http://frontend:3001
   oauth2:
-    success-redirect: http://frontend:3000/oauth2/success
-    failure-redirect: http://frontend:3000/oauth2/failure
+    success-redirect: ${app.frontend-url}/oauth2/success
+    failure-redirect: ${app.frontend-url}/oauth2/failure
