@@ -2,18 +2,18 @@ TODOs:
 - [x] ~~Email Verification~~
 - [x] ~~Reset Password~~
 - [X] ~~oAuth2~~
-- [ ] Rate Limiting
-- [ ] API Docs (Swagger)
-- [ ] Unit & Integration Testing
 - [x] ~~Environment Configurations~~
-- [ ] 2FA
 - [x] ~~OTP (One Time Password)~~
 - [X] ~~Logging & Monitoring (Prometheus & Grafana)~~
 - [X] ~~Tracing with Zipkin~~
 - [x] ~~Dockerizing the system~~
-- [ ] Kubernetes
-- [ ] Github Actions (CI/CD)
+- [ ] Authenticator App Verification
 - [ ] Database Migration
+- [ ] Unit & Integration Testing
+- [ ] Github Actions (CI/CD)
+- [ ] Rate Limiting
+- [ ] API Docs (Swagger)
+- [ ] Kubernetes
 - [ ] use event streaming for notifications (Apache Kafka)
 
 How the apps run behind the scenes:
