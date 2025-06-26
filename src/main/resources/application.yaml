@@ -29,7 +29,6 @@ spring:
 
 server:
   port: ${SERVER_PORT}
-  address: 0.0.0.0
 
 jwt:
   secret: ${JWT_SECRET}
@@ -37,13 +36,20 @@ jwt:
   maxAge: ${JWT_MAX_AGE}
 
 management:
-  endpoints:
-    web:
-      exposure:
-        include: health,info,metrics
   tracing:
     sampling:
       probability: 1.0
+  endpoints:
+    web:
+      exposure:
+        include: health, info, metrics, prometheus
+  endpoint:
+    prometheus:
+      enabled: true
+  metrics:
+    export:
+      prometheus:
+        enabled: true
 
 logging:
   level:

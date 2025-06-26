@@ -1,16 +1,16 @@
 TODOs:
 - [x] ~~Email Verification~~
 - [x] ~~Reset Password~~
-- [X] oAuth2
+- [X] ~~oAuth2~~
 - [ ] Rate Limiting
 - [ ] API Docs (Swagger)
 - [ ] Unit & Integration Testing
-- [x] Environment Configuration
+- [x] ~~Environment Configurations~~
 - [ ] 2FA
 - [x] ~~OTP (One Time Password)~~
-- [ ] Logging & Monitoring (Prometheus & Grafana)
-- [X] Tracing with Zipkin
-- [x] Dockerizing the system
+- [X] ~~Logging & Monitoring (Prometheus & Grafana)~~
+- [X] ~~Tracing with Zipkin~~
+- [x] ~~Dockerizing the system~~
 - [ ] Kubernetes
 - [ ] Github Actions (CI/CD)
 - [ ] Database Migration
