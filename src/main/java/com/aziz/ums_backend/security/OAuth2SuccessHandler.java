@@ -1,6 +1,7 @@
 package com.aziz.ums_backend.security;
 
 import com.aziz.ums_backend.config.JwtConfig;
+import com.aziz.ums_backend.config.WebConfig;
 import com.aziz.ums_backend.model.User;
 import com.aziz.ums_backend.repository.UserRepository;
 import com.aziz.ums_backend.service.JwtService;
@@ -27,6 +28,7 @@ import java.util.List;
 public class OAuth2SuccessHandler implements AuthenticationSuccessHandler {
     private final JwtService jwtService;
     private final JwtConfig jwtConfig;
+    private final WebConfig webConfig;
     private final UserRepository userRepository;
 
     @Override
@@ -58,6 +60,7 @@ public class OAuth2SuccessHandler implements AuthenticationSuccessHandler {
                 .build();
 
         response.setHeader(HttpHeaders.SET_COOKIE, cookie.toString());
-        response.sendRedirect("http://localhost:3000/oauth2/success");
+//        response.sendRedirect(webConfig.allowedOrigin + "/oauth2/success");
+        response.sendRedirect("http://localhost:3001/oauth2/success");
     }
 }

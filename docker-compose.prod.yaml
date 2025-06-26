@@ -17,51 +17,7 @@ services:
     image: ums-frontend
     container_name: ums-frontend
     ports:
-      - "3000:80"
+      - "3001:80"
     networks:
       - ums_backend
     restart: unless-stopped
-
-  postgres-db:
-    image: postgres:alpine
-    container_name: ums-postgres
-    environment:
-      POSTGRES_DB: ${PSQL_DB}
-      POSTGRES_USER: ${PSQL_USER}
-      POSTGRES_PASSWORD: ${PSQL_PASS}
-    volumes:
-      - pgdata:/var/lib/postgresql/data
-    networks:
-      - ums_backend
-    restart: unless-stopped
-
-  redis-cache:
-    image: redis:alpine
-    container_name: ums-redis
-    networks:
-      - ums_backend
-    restart: unless-stopped
-
-  mongodb-pending:
-    image: mongo:latest
-    container_name: ums-mongodb
-    volumes:
-      - mongodbdata:/data/db
-    networks:
-      - ums_backend
-    restart: unless-stopped
-
-  zipkin-tracing:
-    image: openzipkin/zipkin:latest
-    container_name: ums-zipkin
-    networks:
-      - ums_backend
-    restart: unless-stopped
-
-volumes:
-  pgdata:
-  mongodbdata:
-
-networks:
-  ums_backend:
-    driver: bridge
