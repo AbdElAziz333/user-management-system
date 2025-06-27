@@ -1,24 +1,8 @@
 spring:
   datasource:
-    url: jdbc:postgresql://${LHOST}:${PSQL_PORT}/${PSQL_DB}
+    url: jdbc:postgresql://${LHOST}:${PSQL_PORT}/${PSQL_DB}?stringtype=unspecified
     username: ${PSQL_USER}
     password: ${PSQL_PASS}
-    driver-class-name: org.postgresql.Driver
-    hikari:
-      maximum-pool-size: 10
-      minimum-idle: 5
-      idle-timeout: 30000
-      pool-name: HikariCP
-
-  jpa:
-    hibernate:
-      ddl-auto: update
-    show-sql: false
-    properties:
-      hibernate:
-        format_sql: false
-    open-in-view: true
-
   data:
     mongodb:
       uri: mongodb://${LHOST}:${MONGO_PORT}/${MONGO_DB}
