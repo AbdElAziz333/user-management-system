@@ -8,7 +8,7 @@ TODOs:
 - [X] ~~Tracing with Zipkin~~
 - [x] ~~Dockerizing the system~~
 - [ ] Authenticator App Verification
-- [ ] Database Migration
+- [X] ~~Database Migration~~
 - [ ] Unit & Integration Testing
 - [ ] Github Actions (CI/CD)
 - [ ] Rate Limiting
