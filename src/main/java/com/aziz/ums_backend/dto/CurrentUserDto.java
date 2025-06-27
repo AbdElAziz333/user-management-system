@@ -1,5 +1,6 @@
 package com.aziz.ums_backend.dto;
 
+import com.aziz.ums_backend.util.Gender;
 import com.aziz.ums_backend.util.Role;
 import lombok.*;
 
@@ -14,7 +15,7 @@ public class CurrentUserDto {
     private String firstName;
     private String lastName;
     private String email;
-    private String gender;
+    private Gender gender;
     private Role role;
     private LocalDate dateOfBirth;
     private LocalDate registeredAt;

@@ -1,5 +1,8 @@
 package com.aziz.ums_backend.dto;
 
+import com.aziz.ums_backend.util.Gender;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
 import jakarta.validation.constraints.Past;
 import jakarta.validation.constraints.Size;
 import lombok.*;
@@ -17,8 +20,8 @@ public class ProfileUpdateRequest {
     @Size(max = 50)
     private String lastName;
 
-    @Size(max = 20)
-    private String gender;
+    @Enumerated(EnumType.STRING)
+    private Gender gender;
 
     @Past
     private LocalDate dateOfBirth;

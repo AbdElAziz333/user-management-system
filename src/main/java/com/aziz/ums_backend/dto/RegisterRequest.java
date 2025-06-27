@@ -1,5 +1,6 @@
 package com.aziz.ums_backend.dto;
 
+import com.aziz.ums_backend.util.Gender;
 import jakarta.validation.constraints.*;
 import lombok.*;
 
@@ -26,7 +27,7 @@ public class RegisterRequest {
     private String password;
 
     @NotBlank(message = "Gender is required")
-    private String gender;
+    private Gender gender;
 
     @NotNull(message = "Date of birth is required")
     @Past

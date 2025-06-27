@@ -1,5 +1,6 @@
 package com.aziz.ums_backend.model;
 
+import com.aziz.ums_backend.util.Gender;
 import jakarta.persistence.EntityListeners;
 import jakarta.persistence.Id;
 import lombok.*;
@@ -27,7 +28,7 @@ public class PendingUser {
     @Indexed(unique = true)
     private String email;
     private String password;
-    private String gender;
+    private Gender gender;
     private LocalDate dateOfBirth;
 
     @Indexed(expireAfter = "15m")

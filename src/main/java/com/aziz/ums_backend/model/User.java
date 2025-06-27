@@ -1,6 +1,7 @@
 package com.aziz.ums_backend.model;
 
 import com.aziz.ums_backend.util.AuthProvider;
+import com.aziz.ums_backend.util.Gender;
 import com.aziz.ums_backend.util.Role;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.*;
@@ -41,9 +42,9 @@ public class User {
     @Column(name = "password")
     private String password;
 
-    @Size(max = 20)
-    @Column(name = "gender")
-    private String gender;
+    @Enumerated(EnumType.STRING)
+    @Column(name = "gender", columnDefinition = "gender_enum")
+    private Gender gender;
 
     @Enumerated(EnumType.STRING)
     @Column(name = "role", columnDefinition = "role_enum", nullable = false)

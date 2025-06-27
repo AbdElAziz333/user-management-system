@@ -1,5 +1,6 @@
 package com.aziz.ums_backend.dto;
 
+import com.aziz.ums_backend.util.Gender;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -14,6 +15,6 @@ public class UserDto {
     private String firstName;
     private String lastName;
     private String email;
-    private String gender;
+    private Gender gender;
     private LocalDate dateOfBirth;
 }

@@ -1,5 +1,6 @@
 CREATE TYPE role_enum as ENUM('ROLE_USER', 'ROLE_ADMIN');
 CREATE TYPE auth_provider_enum as ENUM('LOCAL', 'GOOGLE');
+CREATE TYPE gender_enum as ENUM('MALE', 'FEMALE', 'PREFER_NOT_TO_SAY');
 
 CREATE TABLE users (
     id SERIAL PRIMARY KEY,
@@ -7,7 +8,7 @@ CREATE TABLE users (
     last_name VARCHAR(50),
     email VARCHAR(255) NOT NULL UNIQUE,
     password TEXT,
-    gender VARCHAR(20),
+    gender gender_enum,
     role role_enum DEFAULT 'ROLE_USER' NOT NULL,
     provider_id TEXT,
     auth_provider auth_provider_enum NOT NULL,
