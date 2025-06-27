@@ -25,39 +25,46 @@ public class User {
 
     @NotBlank
     @Size(max = 50)
+    @Column(name = "first_name")
     private String firstName;
 
     @Size(max = 50)
+    @Column(name = "last_name")
     private String lastName;
 
     @Email
     @NotBlank
-    @Size(max = 50)
-    @Column(unique = true)
+    @Size(max = 255)
+    @Column(name = "email", nullable = false, unique = true)
     private String email;
 
+    @Column(name = "password")
     private String password;
 
-//    @NotBlank
     @Size(max = 20)
+    @Column(name = "gender")
     private String gender;
 
     @Enumerated(EnumType.STRING)
+    @Column(name = "role", columnDefinition = "role_enum", nullable = false)
     private Role role = Role.ROLE_USER;
 
+    @Column(name = "provider_id")
     private String providerId;
 
     @Enumerated(EnumType.STRING)
+    @Column(name = "auth_provider", columnDefinition = "auth_provider_enum", nullable = false)
     private AuthProvider authProvider;
 
     @Past
-//    @NotNull
+    @Column(name = "date_of_birth")
     private LocalDate dateOfBirth;
 
     @CreatedDate
-    @Column(updatable = false)
+    @Column(name = "registered_at", updatable = false, nullable = false)
     private LocalDate registeredAt;
 
     @LastModifiedDate
+    @Column(name = "updated_at")
     private LocalDate updatedAt;
 }
