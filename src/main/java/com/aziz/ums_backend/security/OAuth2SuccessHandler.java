@@ -53,7 +53,7 @@ public class OAuth2SuccessHandler implements AuthenticationSuccessHandler {
 
         ResponseCookie cookie = ResponseCookie.from(jwtConfig.getCookieName(), jwt)
                 .httpOnly(true)
-                .secure(false) // TODO: need to be more dynamic
+                .secure(jwtConfig.getSecureCookie())
                 .path("/")
                 .maxAge(Duration.ofSeconds(jwtConfig.getMaxAge()))
                 .sameSite("Lax")

@@ -14,4 +14,8 @@ public class WebConfig {
     public RestTemplate restTemplate() {
         return new RestTemplate();
     }
+
+    public String getAllowedOrigin() {
+        return this.allowedOrigin;
+    }
 }

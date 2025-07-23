@@ -26,7 +26,7 @@ public class PasswordRecoveryController {
 
     @PutMapping("/reset-password")
     public ResponseEntity<ApiResponse<String>> resetPassword(@Valid @RequestBody ResetPasswordRequest request) {
-        passwordRecoveryService.verifyAndResetPassword(request.getEmail(), request.getToken(), request.getNewPassword());
+        passwordRecoveryService.verifyAndResetPassword(request);
         return ResponseEntity.ok(ApiResponse.success("Password reset successfully"));
     }
 }

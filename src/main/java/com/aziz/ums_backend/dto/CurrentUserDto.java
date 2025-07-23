@@ -1,7 +1,7 @@
 package com.aziz.ums_backend.dto;
 
-import com.aziz.ums_backend.util.Gender;
-import com.aziz.ums_backend.util.Role;
+import com.aziz.ums_backend.util.enums.Gender;
+import com.aziz.ums_backend.util.enums.Role;
 import lombok.*;
 
 import java.time.LocalDate;

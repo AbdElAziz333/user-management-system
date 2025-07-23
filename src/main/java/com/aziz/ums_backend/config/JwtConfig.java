@@ -13,4 +13,9 @@ public class JwtConfig {
     private String secret;
     private String cookieName;
     private long maxAge;
+    private boolean secure;
+
+    public boolean getSecureCookie() {
+        return secure;
+    }
 }

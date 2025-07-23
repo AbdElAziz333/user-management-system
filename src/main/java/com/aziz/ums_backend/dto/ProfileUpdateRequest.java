@@ -1,6 +1,6 @@
 package com.aziz.ums_backend.dto;
 
-import com.aziz.ums_backend.util.Gender;
+import com.aziz.ums_backend.util.enums.Gender;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
 import jakarta.validation.constraints.Past;
@@ -13,6 +13,7 @@ import java.time.LocalDate;
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
+@Builder
 public class ProfileUpdateRequest {
     @Size(max = 50)
     private String firstName;

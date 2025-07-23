@@ -1,8 +1,8 @@
 package com.aziz.ums_backend.model;
 
-import com.aziz.ums_backend.util.AuthProvider;
-import com.aziz.ums_backend.util.Gender;
-import com.aziz.ums_backend.util.Role;
+import com.aziz.ums_backend.util.enums.AuthProvider;
+import com.aziz.ums_backend.util.enums.Gender;
+import com.aziz.ums_backend.util.enums.Role;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.*;
 import lombok.*;
@@ -18,8 +18,9 @@ import java.time.LocalDate;
 @Setter
 @AllArgsConstructor
 @NoArgsConstructor
+@Builder
 @EntityListeners(AuditingEntityListener.class)
-public class User {
+public class User implements Cloneable {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
@@ -43,18 +44,22 @@ public class User {
     private String password;
 
     @Enumerated(EnumType.STRING)
-    @Column(name = "gender", columnDefinition = "gender_enum")
+//    @Column(name = "gender", columnDefinition = "gender_enum")
+    @Column(name = "gender")
     private Gender gender;
 
     @Enumerated(EnumType.STRING)
-    @Column(name = "role", columnDefinition = "role_enum", nullable = false)
+//    @Column(name = "role", columnDefinition = "role_enum", nullable = false)
+    @Column(name = "role", nullable = false)
+    @Builder.Default
     private Role role = Role.ROLE_USER;
 
     @Column(name = "provider_id")
     private String providerId;
 
     @Enumerated(EnumType.STRING)
-    @Column(name = "auth_provider", columnDefinition = "auth_provider_enum", nullable = false)
+//    @Column(name = "auth_provider", columnDefinition = "auth_provider_enum", nullable = false)
+    @Column(name = "auth_provider", nullable = false)
     private AuthProvider authProvider;
 
     @Past

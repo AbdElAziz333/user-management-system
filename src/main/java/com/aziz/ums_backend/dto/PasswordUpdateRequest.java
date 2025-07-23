@@ -8,6 +8,7 @@ import lombok.*;
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
+@Builder
 public class PasswordUpdateRequest {
     @NotBlank
     @Size(min = 8, max = 120)

@@ -1,16 +1,20 @@
 package com.aziz.ums_backend.service;
 
+import com.aziz.ums_backend.dto.OtpRequest;
+import com.aziz.ums_backend.dto.RegisterRequest;
 import com.aziz.ums_backend.model.PendingUser;
 import com.aziz.ums_backend.model.User;
 import com.aziz.ums_backend.repository.PendingUserRepository;
 import com.aziz.ums_backend.repository.UserRepository;
-import com.aziz.ums_backend.util.AuthProvider;
 import com.aziz.ums_backend.util.EmailMessageSender;
-import com.aziz.ums_backend.util.Role;
 import com.aziz.ums_backend.util.UserMapper;
+import com.aziz.ums_backend.util.exceptions.EmailInUseException;
+import com.aziz.ums_backend.util.exceptions.InvalidTokenException;
 import com.aziz.ums_backend.util.exceptions.ResourceNotFoundException;
+import com.aziz.ums_backend.util.messages.ApiMessages;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.redis.core.RedisTemplate;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import java.security.SecureRandom;
@@ -20,19 +24,41 @@ import java.util.Optional;
 @Service
 @RequiredArgsConstructor
 public class RegistrationService {
-    private static final Duration OTP_EXPIRATION = Duration.ofMinutes(10);
-    private static final String OTP_PREFIX = "OTP:";
-    private static final int OTP_LENGTH = 6;
-
     private final RedisTemplate<String, String> redisTemplate;
     private final EmailMessageSender emailMessageSender;
     private final PendingUserRepository pendingUserRepository;
     private final UserRepository userRepository;
     private final UserMapper userMapper;
+    private final PasswordEncoder passwordEncoder;
 
-    public void verifyAndCreateUser(String email, String code) {
-        if (!verifyOtp(email, code)) {
-            return;
+    private static final Duration OTP_EXPIRATION = Duration.ofMinutes(10);
+    private static final String OTP_PREFIX = "OTP:";
+    private static final int OTP_LENGTH = 6;
+
+    public void signupUser(RegisterRequest registerRequest) {
+        if (userRepository.existsByEmail(registerRequest.getEmail())) {
+            throw new EmailInUseException(ApiMessages.EMAIL_IN_USE.getMessage());
+        }
+
+        PendingUser user = PendingUser.builder()
+                .firstName(registerRequest.getFirstName())
+                .lastName(registerRequest.getLastName())
+                .email(registerRequest.getEmail())
+                .password(passwordEncoder.encode(registerRequest.getPassword()))
+                .gender(registerRequest.getGender())
+                .dateOfBirth(registerRequest.getDateOfBirth())
+                .build();
+
+        pendingUserRepository.save(user);
+        sendOtpToEmail(registerRequest.getEmail());
+    }
+
+    public void verifyAndCreateUser(OtpRequest request) {
+        String email = request.getEmail();
+        String otp = request.getOtp();
+
+        if (!verifyOtp(email, otp)) {
+            throw new InvalidTokenException(ApiMessages.BAD_OTP.getMessage());
         }
 
         Optional<PendingUser> pendingUserOptional = pendingUserRepository.findByEmail(email);
@@ -42,11 +68,8 @@ public class RegistrationService {
         }
 
         User user = userMapper.pendingUserToUser(pendingUserOptional.get());
-        user.setRole(Role.ROLE_USER);
-        user.setAuthProvider(AuthProvider.LOCAL);
         userRepository.save(user);
         pendingUserRepository.deleteByEmail(email);
-
         emailMessageSender.sendEmailVerified(user.getEmail(), user.getFirstName());
     }
 

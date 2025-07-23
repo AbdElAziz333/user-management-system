@@ -9,7 +9,7 @@ TODOs:
 - [x] ~~Dockerizing the system~~
 - [ ] Authenticator App Verification
 - [X] ~~Database Migration~~
-- [ ] Unit & Integration Testing
+- [X] ~~Unit & Integration Testing~~
 - [ ] Github Actions (CI/CD)
 - [ ] Rate Limiting
 - [ ] API Docs (Swagger)
