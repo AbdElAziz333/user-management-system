@@ -55,9 +55,6 @@ jobs:
   dependency-submission:
 
     runs-on: ubuntu-latest
-    permissions:
-      contents: read
-      dependencies: write
 
     steps:
     - uses: actions/checkout@v4
