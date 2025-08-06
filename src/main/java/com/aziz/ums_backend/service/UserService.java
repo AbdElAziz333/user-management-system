@@ -131,6 +131,7 @@ public class UserService {
 
     private User getCurrentUserEntity(UserDetails userDetails) {
         Assert.notNull(userDetails, "User Details must not be null");
+
         return commonService.fetchUserByEmail(userDetails.getUsername());
     }
 }

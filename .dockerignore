@@ -3,3 +3,5 @@
 .git
 *.iml
 *.log
+.gitignore
+.dockerignore

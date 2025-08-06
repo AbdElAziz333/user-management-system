@@ -1,0 +1,77 @@
+spring:
+  application:
+    name: ums-test
+  web:
+    log-request-details: false
+  mail:
+    host: localhost
+    port: 1025
+    username: test
+    password: test
+    properties:
+      mail:
+        smtp:
+          auth: false
+#          starttls.enable: true
+#          debug: true
+  security:
+    oauth2:
+      client:
+        registration:
+          google:
+            client-id: {}
+            client-secret: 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
+            scope: [email, profile]
+            provider: {}
+  flyway:
+    enabled: false
+  datasource:
+    url: jdbc:h2:mem:testdb;DB_CLOSE_DELAY=-1;MODE=PostgreSQL
+    username: sa
+    password:
+    driver-class-name: org.h2.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    database-platform: org.hibernate.dialect.H2Dialect
+    show-sql: true
+    open-in-view: false
+
+server:
+  port: 8080
+
+management:
+  tracing:
+    sampling:
+      probability: 1.0
+  endpoints:
+    web:
+      exposure:
+        include: health, info, metrics
+  endpoint:
+    prometheus:
+      enabled: false
+  metrics:
+    export:
+      prometheus:
+        enabled: false
+
+logging:
+  level:
+    root: INFO
+    org.springframework.web: INFO
+    org.hibernate.SQL: WARN
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} %-5level [%thread] [%X{traceId:-}] %logger{36} - %msg%n"
+
+jwt:
+  secret: azizazizazizazizazizazizazizaziz
+  cookieName: jwt
+  maxAge: 36000000
+
+app:
+  frontend-url: http://localhost:3001
+  oauth2:
+    success-redirect: http://localhost:3001/oauth2/success
+    failure-redirect: http://localhost:3001/oauth2/failure

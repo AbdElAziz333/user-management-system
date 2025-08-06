@@ -26,19 +26,19 @@ public class EmailMessageSender {
         mailSender.send(message);
     }
 
-    public void sendForgetPasswordVerification(String to, String firstName, String resetLink) {
+    public void sendForgetPasswordVerification(String to, String resetLink) {
         SimpleMailMessage message = new SimpleMailMessage();
         message.setTo(to);
         message.setSubject("Password Reset | User Management System");
         message.setText(String.format("""
-        Hi %s,
-        We received a password reset request for your account.
+        Hi,
+        We've received a password reset request for your account.
         Click the link below to reset your password (valid for 10 minutes):
        \s
         %s
 
         If you didn't request this, you can ignore this email.
-   \s""", firstName, resetLink));
+   \s""", resetLink));
         mailSender.send(message);
     }
 }

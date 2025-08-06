@@ -63,7 +63,8 @@ public class JwtService {
     public void clearJwtCookie(HttpServletResponse response) {
         ResponseCookie cookie = ResponseCookie.from(jwtConfig.getCookieName(), "")
                 .httpOnly(true)
-                .secure(jwtConfig.getSecureCookie())
+//                .secure(jwtConfig.getSecureCookie())
+                .secure(true)
                 .path("/")
                 .maxAge(0)
                 .sameSite("Lax")

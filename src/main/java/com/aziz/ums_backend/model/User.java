@@ -44,27 +44,26 @@ public class User implements Cloneable {
     private String password;
 
     @Enumerated(EnumType.STRING)
-//    @Column(name = "gender", columnDefinition = "gender_enum")
     @Column(name = "gender")
     private Gender gender;
 
+    @Past
+    @Column(name = "date_of_birth")
+    private LocalDate dateOfBirth;
+
     @Enumerated(EnumType.STRING)
-//    @Column(name = "role", columnDefinition = "role_enum", nullable = false)
     @Column(name = "role", nullable = false)
     @Builder.Default
     private Role role = Role.ROLE_USER;
-
-    @Column(name = "provider_id")
-    private String providerId;
 
     @Enumerated(EnumType.STRING)
 //    @Column(name = "auth_provider", columnDefinition = "auth_provider_enum", nullable = false)
     @Column(name = "auth_provider", nullable = false)
     private AuthProvider authProvider;
 
-    @Past
-    @Column(name = "date_of_birth")
-    private LocalDate dateOfBirth;
+
+    @Column(name = "provider_id")
+    private String providerId;
 
     @CreatedDate
     @Column(name = "registered_at", updatable = false, nullable = false)
