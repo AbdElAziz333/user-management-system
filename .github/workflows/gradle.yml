@@ -7,6 +7,10 @@
 
 name: Java CI with Gradle
 
+permissions:
+  contents: read
+  dependencies: write
+
 on:
   push:
     branches: [ "main" ]
