@@ -10,7 +10,7 @@ TODOs:
 - [ ] Authenticator App Verification
 - [X] ~~Database Migration~~
 - [X] ~~Unit & Integration Testing~~
-- [ ] Github Actions (CI/CD)
+- [X] ~~Github Actions (CI/CD)~~
 - [ ] Rate Limiting
 - [ ] API Docs (Swagger)
 - [ ] Kubernetes
