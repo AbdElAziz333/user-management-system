@@ -1,7 +1,7 @@
 services:
   backend:
     build: .
-    image: ums-backend
+    image: abdelaziz333/ums-backend:latest
     container_name: ums-backend
     ports:
       - "8080:8080"
@@ -14,7 +14,7 @@ services:
   frontend:
     build:
       context: ../ums-frontend/
-    image: ums-frontend
+    image: abdelaziz333/ums-frontend:latest
     container_name: ums-frontend
     ports:
       - "3001:80"
