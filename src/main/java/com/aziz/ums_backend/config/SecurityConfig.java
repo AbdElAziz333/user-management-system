@@ -1,11 +1,8 @@
 package com.aziz.ums_backend.config;
 
-import com.aziz.ums_backend.security.JwtAuthenticationFilter;
-import com.aziz.ums_backend.security.OAuth2FailureHandler;
-import com.aziz.ums_backend.security.OAuth2SuccessHandler;
+import com.aziz.ums_backend.security.*;
 import com.aziz.ums_backend.service.CustomOAuth2UserService;
 import com.aziz.ums_backend.service.JwtService;
-import com.aziz.ums_backend.security.UserDetailsServiceImpl;
 import jakarta.servlet.http.HttpServletResponse;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.annotation.Bean;
@@ -39,6 +36,7 @@ public class SecurityConfig {
     private final CustomOAuth2UserService customOAuth2UserService;
     private final OAuth2SuccessHandler oAuth2SuccessHandler;
     private final OAuth2FailureHandler oAuth2FailureHandler;
+    private final RateLimitFilter rateLimitFilter;
 
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
@@ -70,6 +68,7 @@ public class SecurityConfig {
                         .successHandler(oAuth2SuccessHandler)
                         .failureHandler(oAuth2FailureHandler)
                 )
+                .addFilterBefore(rateLimitFilter, UsernamePasswordAuthenticationFilter.class)
                 .addFilterBefore(new JwtAuthenticationFilter(jwtService, userDetailsServiceImpl), UsernamePasswordAuthenticationFilter.class)
                 .exceptionHandling(exception -> exception.authenticationEntryPoint(unauthorizedEntrypoint()));
         return http.build();

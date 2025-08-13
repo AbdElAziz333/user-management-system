@@ -11,7 +11,7 @@ TODOs:
 - [X] ~~Database Migration~~
 - [X] ~~Unit & Integration Testing~~
 - [X] ~~Github Actions (CI/CD)~~
-- [ ] Rate Limiting
+- [X] ~~Rate Limiting~~
 - [ ] API Docs (Swagger)
 - [ ] Kubernetes
 - [ ] use event streaming for notifications (Apache Kafka)
