@@ -29,26 +29,46 @@ public class GlobalExceptionHandler {
 
     @ExceptionHandler(MethodArgumentNotValidException.class)
     public ResponseEntity<ApiResponse<?>> handleValidationExceptions(MethodArgumentNotValidException ex) {
-        log.error("Validation errors: {}", ex.getMessage());
+        log.error("Validation error: {}", ex.getMessage());
         return ResponseEntity.badRequest().body(ApiResponse.error("Validation failed", ex.getMessage()));
-    }
-
-    @ExceptionHandler(InvalidTokenException.class)
-    public ResponseEntity<ApiResponse<?>> handleTokenExceptions(InvalidTokenException ex) {
-        log.error("Invalid token errors: {}", ex.getMessage());
-        return ResponseEntity.badRequest().body(ApiResponse.error(ApiMessages.BAD_OTP.getMessage()));
     }
 
     @ExceptionHandler(EmailInUseException.class)
     public ResponseEntity<ApiResponse<?>> handleEmailInUseExceptions(EmailInUseException ex) {
-        log.error("Email exists errors: {}", ex.getMessage());
+        log.error("Email exists error: {}", ex.getMessage());
         return ResponseEntity.status(HttpStatus.CONFLICT).body(ApiResponse.error(ApiMessages.EMAIL_IN_USE.getMessage()));
     }
 
+    // Invalid Exceptions
+
     @ExceptionHandler(InvalidPasswordException.class)
     public ResponseEntity<ApiResponse<?>> handleInvalidPasswordExceptions(InvalidPasswordException ex) {
-        log.error("Invalid password errors: {}", ex.getMessage());
+        log.error("Invalid password error: {}", ex.getMessage());
         return ResponseEntity.badRequest().body(ApiResponse.error(ApiMessages.INVALID_PASSWORD.getMessage()));
+    }
+
+    @ExceptionHandler(InvalidOtpException.class)
+    public ResponseEntity<ApiResponse<?>> handleInvalidOtpExceptions(InvalidOtpException ex) {
+        log.error("Invalid otp error: {}", ex.getMessage());
+        return ResponseEntity.badRequest().body(ApiResponse.error(ApiMessages.INVALID_OTP.getMessage()));
+    }
+
+    @ExceptionHandler(InvalidTokenException.class)
+    public ResponseEntity<ApiResponse<?>> handleInvalidTokenExceptions(InvalidTokenException ex) {
+        log.error("Invalid token error: {}", ex.getMessage());
+        return ResponseEntity.badRequest().body(ApiResponse.error(ApiMessages.INVALID_TOKEN.getMessage()));
+    }
+
+    @ExceptionHandler(InvalidCredentialsException.class)
+    public ResponseEntity<ApiResponse<?>> handleInvalidCredentialsExceptions(InvalidCredentialsException ex) {
+        log.error("Invalid credentials error: {}", ex.getMessage());
+        return ResponseEntity.badRequest().body(ApiResponse.error(ApiMessages.INVALID_CREDENTIALS.getMessage()));
+    }
+
+    @ExceptionHandler(UnauthorizedException.class)
+    public ResponseEntity<ApiResponse<?>> handleUnAuthorizedExceptions(UnauthorizedException ex) {
+        log.error("unauthorized error: {}", ex.getMessage());
+        return ResponseEntity.badRequest().body(ApiResponse.error(ApiMessages.UNAUTHORIZED_ERROR.getMessage()));
     }
 
     @ExceptionHandler(Exception.class)

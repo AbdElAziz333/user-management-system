@@ -27,7 +27,7 @@ public class PasswordRecoveryService {
         String newPassword = request.getNewPassword();
 
         if (!tokenService.verifyToken(email, token)) {
-            throw new InvalidTokenException(ApiMessages.BAD_TOKEN.getMessage());
+            throw new InvalidTokenException(ApiMessages.INVALID_TOKEN.getMessage());
         }
 
         User user = commonService.fetchUserByEmail(email);
