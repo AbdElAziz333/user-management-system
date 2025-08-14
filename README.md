@@ -12,7 +12,7 @@ TODOs:
 - [X] ~~Unit & Integration Testing~~
 - [X] ~~Github Actions (CI/CD)~~
 - [X] ~~Rate Limiting~~
-- [ ] API Docs (Swagger)
+- [X] ~~API Docs (Swagger)~~
 - [ ] Kubernetes
 - [ ] use event streaming for notifications (Apache Kafka)
 

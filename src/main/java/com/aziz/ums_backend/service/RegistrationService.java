@@ -43,7 +43,7 @@ public class RegistrationService {
         String otp = request.getOtp();
 
         if (!otpService.verifyOtp(email, otp)) {
-            throw new InvalidOtpException(ApiMessages.BAD_OTP.getMessage());
+            throw new InvalidOtpException(ApiMessages.INVALID_OTP.getMessage());
         }
 
         PendingUser pendingUser = pendingUserRepository.findByEmail(email).orElseThrow(() -> new ResourceNotFoundException("User not found"));

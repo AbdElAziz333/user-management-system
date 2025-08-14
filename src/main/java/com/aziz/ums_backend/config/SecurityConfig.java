@@ -51,7 +51,11 @@ public class SecurityConfig {
                                 "/api/users/email",
                                 "/signup/**",
                                 "/password-recovery/**",
-                                "/auth/login"
+                                "/auth/login",
+                                "/swagger-ui/**",
+                                "/v3/api-docs/**",
+                                "/swagger-resources/**",
+                                "/webjars/**"
                         ).permitAll()
                         .requestMatchers(
                                 "/api/users/me",
