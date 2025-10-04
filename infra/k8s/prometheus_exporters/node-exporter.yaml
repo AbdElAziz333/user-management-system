@@ -1,0 +1,41 @@
+apiVersion: apps/v1
+kind: DaemonSet
+metadata:
+  name: ums-node-exporter-set
+  labels:
+    app: ums-node-exporter
+spec:
+  selector:
+    matchLabels:
+      app: ums-node-exporter
+  template:
+    metadata:
+      labels:
+        app: ums-node-exporter
+    spec:
+      hostPID: true
+      hostNetwork: true
+      containers:
+        - name: ums-node-exporter
+          image: prom/node-exporter:latest
+          ports:
+            - name: metrices
+              containerPort: 9100
+          resources:
+            requests:
+              cpu: "250m"
+              memory: "256Mi"
+            limits:
+              cpu: "500m"
+              memory: "512Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: ums-node-exporter-svc
+spec:
+  ports:
+    - port: 9100
+      targetPort: metrices
+  selector:
+    app: node-exporter

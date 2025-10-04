@@ -1,0 +1,58 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ums-postgres-depl
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: ums-postgres
+  template:
+    metadata:
+      labels:
+        app: ums-postgres
+    spec:
+      containers:
+        - name: ums-postgres
+          image: postgres:alpine
+          ports:
+            - containerPort: 5432
+          env:
+            - name: POSTGRES_DB
+              valueFrom:
+                configMapKeyRef:
+                  name: ums-configmap
+                  key: PSQL_DB
+            - name: POSTGRES_USER
+              valueFrom:
+                secretKeyRef:
+                  name: ums-secret
+                  key: PSQL_USER
+            - name: POSTGRES_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: ums-secret
+                  key: PSQL_PASS
+          resources:
+            requests:
+              cpu: "250m"
+              memory: "256Mi"
+            limits:
+              cpu: "500m"
+              memory: "512Mi"
+      volumes:
+        - name: postgres-data
+          persistentVolumeClaim:
+            claimName: postgres-svc
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: ums-postgres-svc
+spec:
+  type: ClusterIP
+  selector:
+    app: ums-postgres
+  ports:
+    - port: 5432
+      targetPort: 5432

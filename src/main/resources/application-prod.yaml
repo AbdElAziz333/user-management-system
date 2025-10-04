@@ -17,7 +17,7 @@ management:
       endpoint: ${ZIPKIN_PROD_URL}
 
 app:
-  frontend-url: http://frontend:3001
+  frontend-url: http://${FRONTEND_HOST}:3001
   oauth2:
     success-redirect: ${app.frontend-url}/oauth2/success
     failure-redirect: ${app.frontend-url}/oauth2/failure

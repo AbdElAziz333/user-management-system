@@ -86,7 +86,6 @@ public class UserService {
     public List<UserDto> getAllUsers() {
         List<User> users = repository.findAll();
         List<UserDto> userDtos = new LinkedList<>();
-
         for (User user : users) {
             UserDto userDto = mapper.userToUserDTO(user);
             userDtos.add(userDto);

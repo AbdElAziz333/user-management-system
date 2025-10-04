@@ -1,0 +1,37 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ums-redis-exporter-depl
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: ums-redis-exporter
+  template:
+    metadata:
+      labels:
+        app: ums-redis-exporter
+    spec:
+      containers:
+        - name: ums-redis-exporter
+          image: bitnami/redis-exporter
+          ports:
+            - containerPort: 9121
+          resources:
+            requests:
+              cpu: "200m"
+              memory: "216Mi"
+            limits:
+              cpu: "400m"
+              memory: "512Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: ums-redis-exporter-svc
+spec:
+  selector:
+    app: ums-redis-exporter
+  ports:
+    - port: 9121
+      targetPort: 9121

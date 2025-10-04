@@ -1,0 +1,37 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ums-postgres-exporter-depl
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: ums-postgres-exporter
+  template:
+    metadata:
+      labels:
+        app: ums-postgres-exporter
+    spec:
+      containers:
+        - name: ums-postgres-exporter
+          image: bitnami/postgres-exporter
+          ports:
+            - containerPort: 9187
+          resources:
+            requests:
+              cpu: "200m"
+              memory: "216Mi"
+            limits:
+              cpu: "400m"
+              memory: "512Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: ums-postgres-exporter-svc
+spec:
+  selector:
+    app: ums-postgres-exporter
+  ports:
+    - port: 9187
+      targetPort: 9187

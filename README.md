@@ -13,8 +13,9 @@ TODOs:
 - [X] ~~Github Actions (CI/CD)~~
 - [X] ~~Rate Limiting~~
 - [X] ~~API Docs (Swagger)~~
-- [ ] Kubernetes
+- [X] ~~Kubernetes~~
 - [ ] use event streaming for notifications (Apache Kafka)
+- [ ] Use Paseto instead of JWT
 
 How the apps run behind the scenes:
 

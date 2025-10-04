@@ -1,0 +1,43 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ums-backend-depl
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: ums-backend
+  template:
+    metadata:
+      labels:
+        app: ums-backend
+    spec:
+      containers:
+        - name: ums-backend
+          image: abdelaziz333/ums-backend:latest
+          ports:
+            - containerPort: 8080
+          envFrom:
+            - configMapRef:
+                name: ums-configmap
+            - secretRef:
+                name: ums-secret
+          resources:
+            requests:
+              cpu: "250m"
+              memory: "256Mi"
+            limits:
+              cpu: "500m"
+              memory: "512Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: ums-backend-svc
+spec:
+  type: ClusterIP
+  selector:
+    app: ums-backend
+  ports:
+    - port: 8080
+      targetPort: 8080

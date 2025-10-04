@@ -1,0 +1,44 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ums-mongo-depl
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: ums-mongo
+  template:
+    metadata:
+      labels:
+        app: ums-mongo
+    spec:
+      containers:
+        - name: ums-mongo
+          image: mongo:latest
+          ports:
+            - containerPort: 27017
+          env:
+            - name: MONGO_INITDB_DATABASE
+              valueFrom:
+                configMapKeyRef:
+                  name: ums-configmap
+                  key: MONGO_DB
+          resources:
+            requests:
+              cpu: "250m"
+              memory: "256Mi"
+            limits:
+              cpu: "500m"
+              memory: "512Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: ums-mongo-svc
+spec:
+  type: ClusterIP
+  selector:
+    app: ums-mongo
+  ports:
+    - port: 27017
+      targetPort: 27017

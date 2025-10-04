@@ -1,0 +1,38 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ums-grafana-depl
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: ums-grafana
+  template:
+    metadata:
+      labels:
+        app: ums-grafana
+    spec:
+      containers:
+        - name: ums-grafana
+          image: grafana/grafana
+          ports:
+            - containerPort: 3000
+          resources:
+            requests:
+              cpu: "250m"
+              memory: "256Mi"
+            limits:
+              cpu: "500m"
+              memory: "512Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: ums-grafana-svc
+spec:
+  type: ClusterIP
+  selector:
+    app: ums-grafana
+  ports:
+    - port: 3000
+      targetPort: 3000

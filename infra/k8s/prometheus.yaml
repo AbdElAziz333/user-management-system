@@ -1,0 +1,54 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ums-prometheus-depl
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: ums-prometheus
+  template:
+    metadata:
+      labels:
+        app: ums-prometheus
+    spec:
+      containers:
+        - name: ums-prometheus
+          image: prom/prometheus:latest
+          ports:
+           - name: web
+             containerPort: 9090
+          args:
+             - "--config.file=/etc/prometheus/prometheus.yml"
+             - "--storage.tsdb.path=/prometheus/"
+             - "--web.enable-lifecycle"
+          volumeMounts:
+            - name: ums-prometheus-config
+              mountPath: /etc/prometheus
+            - name: prometheus-data
+              mountPath: /prometheus
+          resources:
+            requests:
+              cpu: "250m"
+              memory: "256Mi"
+            limits:
+              cpu: "500m"
+              memory: "512Mi"
+      volumes:
+        - name: ums-prometheus-config
+          configMap:
+            name: ums-prometheus-config
+        - name: prometheus-data
+          emptyDir: {}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: ums-prometheus-svc
+spec:
+  type: ClusterIP
+  selector:
+    app: ums-prometheus
+  ports:
+    - port: 9090
+      targetPort: web

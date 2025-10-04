@@ -1,5 +1,5 @@
 services:
-  postgres-db:
+  ums-postgres-svc:
     image: postgres:alpine
     container_name: ums-postgres
     environment:
@@ -12,18 +12,18 @@ services:
       - pgdata:/var/lib/postgresql/data
     networks:
       - ums_backend
-    restart: unless-stopped
+    restart: no
 
-  redis-cache:
+  ums-redis-svc:
     image: redis:alpine
     container_name: ums-redis
     ports:
       - "6379:6379"
     networks:
       - ums_backend
-    restart: unless-stopped
+    restart: no
 
-  mongodb-pending:
+  ums-mongo-svc:
     image: mongo:latest
     container_name: ums-mongodb
     ports:
@@ -32,18 +32,18 @@ services:
       - mongodbdata:/data/db
     networks:
       - ums_backend
-    restart: unless-stopped
+    restart: no
 
-  zipkin-tracing:
+  ums-zipkin-svc:
     image: openzipkin/zipkin:latest
     container_name: ums-zipkin
     ports:
       - "9411:9411"
     networks:
       - ums_backend
-    restart: unless-stopped
+    restart: no
 
-  prometheus-monitoring:
+  ums-prometheus-svc:
     image: prom/prometheus:latest
     container_name: ums-prometheus
     ports:
@@ -55,9 +55,19 @@ services:
     extra_hosts:
       - "host.docker.internal:host-gateway" # Linux-specific fix
     volumes:
-      - ./prometheus.yml:/etc/prometheus/prometheus.yml
+      - ./infra/monitoring/prometheus.yml:/etc/prometheus/prometheus.yml
 
-  node-exporter:
+  ums-grafana-svc:
+    image: grafana/grafana
+    container_name: ums-grafana
+    ports:
+      - "3000:3000"
+    networks:
+      - ums_backend
+    volumes:
+      - grafana-storage:/var/lib/grafana
+
+  ums-node-exporter:
     image: prom/node-exporter:latest
     container_name: ums-node-exporter
     ports:
@@ -65,7 +75,7 @@ services:
     networks:
       - ums_backend
 
-  postgres-exporter:
+  ums-postgres-exporter:
     image: bitnami/postgres-exporter
     container_name: ums-postgres-exporter
     ports:
@@ -73,7 +83,7 @@ services:
     networks:
       - ums_backend
 
-  mongo-exporter:
+  ums-mongo-exporter:
     image: bitnami/mongodb-exporter
     container_name: ums-mongo-exporter
     environment:
@@ -83,23 +93,13 @@ services:
     networks:
       - ums_backend
 
-  redis-exporter:
+  ums-redis-exporter:
     image: bitnami/redis-exporter
     container_name: ums-redis-exporter
     ports:
       - "9121:9121"
     networks:
       - ums_backend
-
-  grafana-dashboard:
-    image: grafana/grafana
-    container_name: ums-grafana
-    ports:
-      - "3000:3000"
-    networks:
-      - ums_backend
-    volumes:
-      - grafana-storage:/var/lib/grafana
 
 volumes:
   pgdata:

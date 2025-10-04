@@ -1,0 +1,43 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ums-zipkin-depl
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: ums-zipkin
+  template:
+    metadata:
+      labels:
+        app: ums-zipkin
+    spec:
+      containers:
+        - name: ums-zipkin
+          image: openzipkin/zipkin:latest
+          ports:
+            - containerPort: 9411
+          envFrom:
+            - configMapRef:
+                name: ums-configmap
+            - secretRef:
+                name: ums-secret
+          resources:
+            requests:
+              cpu: "250m"
+              memory: "256Mi"
+            limits:
+              cpu: "500m"
+              memory: "512Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: ums-zipkin-svc
+spec:
+  type: ClusterIP
+  selector:
+    app: ums-zipkin
+  ports:
+    - port: 9411
+      targetPort: 9411

@@ -1,0 +1,38 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ums-redis-depl
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: ums-redis
+  template:
+    metadata:
+      labels:
+        app: ums-redis
+    spec:
+      containers:
+        - name: ums-redis
+          image: redis:alpine
+          ports:
+            - containerPort: 6379
+          resources:
+            requests:
+              cpu: "250m"
+              memory: "256Mi"
+            limits:
+              cpu: "500m"
+              memory: "512Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: ums-redis-svc
+spec:
+  type: ClusterIP
+  selector:
+      app: ums-redis
+  ports:
+    - port: 6379
+      targetPort: 6379

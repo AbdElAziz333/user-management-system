@@ -1,7 +1,14 @@
 /build
 .gradle
 .git
+.vscode
+.idea
+.github
+bin
 *.iml
 *.log
 .gitignore
+.gitattributes
 .dockerignore
+.env
+docker-compose*.yaml
